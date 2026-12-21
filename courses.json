@@ -46,6 +46,12 @@
       "title": "HTTP 進階與會員登入",
       "date": "",
       "enabled": true
+    },
+    {
+      "id": "s6",
+      "title": "資料庫與 FastAPI 整合",
+      "date": "",
+      "enabled": true
     }
   ]
 }

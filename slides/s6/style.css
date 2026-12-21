@@ -1,0 +1,10 @@
+/* 與 S1～S5 共用同一套簡報樣式 */
+@import '../s3/style.css';
+
+.code-window pre.out .ok { color: #86efac; }
+
+.slidev-layout table.cmp.dense.xs th,
+.slidev-layout table.cmp.dense.xs td { padding: 2px 10px; font-size: 15px; line-height: 1.4; }
+.code-window.xs .slidev-code { font-size: 12px !important; line-height: 1.38 !important; }
+.code-window.xs .slidev-code { padding: 8px 14px !important; }
+.code-window.xs .slidev-code-wrapper { margin: 0 !important; }
