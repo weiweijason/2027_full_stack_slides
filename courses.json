@@ -58,6 +58,12 @@
       "title": "資訊安全與網路科普",
       "date": "",
       "enabled": true
+    },
+    {
+      "id": "s8",
+      "title": "Vue 3 前端框架開發",
+      "date": "",
+      "enabled": true
     }
   ]
 }

@@ -1,0 +1,21 @@
+/* 與 S1～S7 共用同一套簡報樣式 */
+@import '../s3/style.css';
+
+.code-window pre.out .ok { color: #86efac; }
+
+.slidev-layout table.cmp.dense.xs th,
+.slidev-layout table.cmp.dense.xs td { padding: 2px 10px; font-size: 15px; line-height: 1.4; }
+.code-window.xs .slidev-code { font-size: 12px !important; line-height: 1.38 !important; padding: 8px 14px !important; }
+.code-window.xs .slidev-code-wrapper { margin: 0 !important; }
+
+/* 冷知識卡 */
+.fun-fact { display: flex; gap: 12px; align-items: flex-start; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 12px; padding: 10px 16px; font-size: 16px; color: #7c2d12; line-height: 1.6; }
+.fun-fact .ff-icon { font-size: 22px; line-height: 1.4; }
+.fun-fact b { color: #9a3412; }
+
+/* 截圖 */
+.shot { border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 6px 18px rgba(15,23,42,.12); width: 100%; }
+
+/* 互動示範的外框 */
+.demo-frame { background: #f8fafc; border: 2px dashed #c7d2fe; border-radius: 14px; padding: 14px 16px; position: relative; }
+.demo-frame .demo-tag { position: absolute; top: -12px; left: 14px; background: #4f46e5; color: #fff; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 10px; }
