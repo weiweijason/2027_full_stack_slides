@@ -1,0 +1,4 @@
+/* 與 S1～S4 共用同一套簡報樣式 */
+@import '../s3/style.css';
+
+.code-window pre.out .ok { color: #86efac; }
