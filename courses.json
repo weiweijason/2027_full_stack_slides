@@ -30,16 +30,22 @@
       "enabled": true
     },
     {
-      "id": "s4",
-      "title": "第四堂課",
+      "id": "project1-sol",
+      "title": "專案一檢討：校園活動管理系統",
       "date": "",
       "enabled": false
     },
     {
-      "id": "s5",
-      "title": "第五堂課",
+      "id": "s4",
+      "title": "FastAPI 後端 API 開發",
       "date": "",
-      "enabled": false
+      "enabled": true
+    },
+    {
+      "id": "s5",
+      "title": "HTTP 進階與會員登入",
+      "date": "",
+      "enabled": true
     }
   ]
 }
