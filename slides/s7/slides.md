@@ -1226,7 +1226,7 @@ MAC 位址可以在 ipconfig /all 的「實體位址」看到。
   <div class="j sea"><div><span class="n">1</span><span class="t">學術網路</span></div><div class="d">TANet 台灣學術網路，透過縣市教育網路中心連線</div></div>
   <div class="j sea"><div><span class="n">2</span><span class="t">學校機房</span></div><div class="d">核心 Router ＋ 防火牆，過濾不安全的連線</div></div>
   <div class="j sea"><div><span class="n">3</span><span class="t">大樓 Switch</span></div><div class="d">每棟、每層樓的機櫃裡</div></div>
-  <div class="j sea"><div><span class="n">4</span><span class="t">教室 Switch、AP</span></div><div class="d">AP 是無線基地台，提供校園 Wi-Fi</div></div>
+  <div class="j sea"><div><span class="n">4</span><span class="t">教室設備</span></div><div class="d">Switch ＋ 無線基地台（AP），提供校園 Wi-Fi</div></div>
   <div class="j sea"><div><span class="n">5</span><span class="t">電腦教室</span></div><div class="d">每台電腦接到教室的 Switch</div></div>
 </div>
 

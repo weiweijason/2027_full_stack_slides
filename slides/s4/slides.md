@@ -324,7 +324,7 @@ class: section-slide
 </div>
 
 <!--
-【4 分鐘】
+【3 分鐘】
 對照專案一：每個 API 背後，其實就是呼叫一個像專案一那樣的函式。API 只是把函式「開一個窗口」到網路上。
 GET 和 DELETE 只要網址就夠了；POST 和 PUT 要把資料放在 Body 裡送過去。
 -->
@@ -381,10 +381,43 @@ GET 和 DELETE 只要網址就夠了；POST 和 PUT 要把資料放在 Body 裡�
 </div>
 
 <!--
-【5 分鐘】
+【4 分鐘】
 GET 應該只讀取，瀏覽器、搜尋引擎、快取都假設 GET 不會改變資料，所以可能自動發出 GET 請求。如果 GET 會刪資料，有人只是點開一個連結、或爬蟲爬過，資料就不見了。
 「重複送出結果相同」叫做冪等（idempotent）。網路不穩時，用戶端可能重送請求，POST 重送就會多新增一筆，這是購物網站重複下單的原因之一。
 練習 2 分鐘。觀察 AI 是否會被你的「很方便」說服而同意，這是 S3 提醒過的：AI 可能順著你的說法。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">🩹</div><div><h2>那 PATCH 呢？</h2><div class="pt-sub">為什麼很多教學（包括今天）只用 PUT，有些團隊也盡量不用 PATCH</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid gap-5" style="margin-top:8px;align-items:start;grid-template-columns:1.25fr 1fr;">
+<div>
+  <ul class="check-list">
+    <li><span class="ck">1</span><span><b>「沒送」和「送 null」很難分</b>：<code>{"fee": null}</code> 是要清空，還是不改？要多寫程式判斷</span></li>
+    <li><span class="ck">2</span><span><b>格式不只一種</b>：直接送要改的欄位（JSON Merge Patch），或送一串操作指令（JSON Patch），前後端要先講好</span></li>
+    <li><span class="ck">3</span><span><b>不一定冪等</b>：「人數加 1」這種 PATCH 重送兩次就加兩次</span></li>
+    <li><span class="ck">4</span><span><b>歷史因素</b>：PATCH 2010 年才正式成為標準，HTML 表單也只能送 GET、POST</span></li>
+  </ul>
+</div>
+<div>
+<table class="cmp mini">
+  <thead><tr><th>大型 API</th><th>修改用</th></tr></thead>
+  <tbody>
+    <tr><td>GitHub</td><td><b>PATCH</b></td></tr>
+    <tr><td>Stripe（金流）</td><td><b>POST</b></td></tr>
+    <tr><td>今天的活動 API</td><td><b>PUT</b></td></tr>
+  </tbody>
+</table>
+<div class="tip-box" style="margin-top:10px;"><div class="tip-icon">🎯</div><div>PATCH 沒有被淘汰，只是<b>規則比較多</b>。先把 PUT 做好；需要「只改一個欄位」時，FastAPI 也有 <code>@app.patch</code>。</div></div>
+</div>
+</div>
+
+<!--
+【2 分鐘】
+要說清楚：並不是大家都不用 PATCH，GitHub 的 API 就大量使用 PATCH；但也有很多團隊為了規則簡單，只用 PUT，甚至像 Stripe 一律用 POST 修改。
+做 PATCH 時，FastAPI 常見寫法是 Pydantic model 的欄位全部設為可選，再用 model_dump(exclude_unset=True) 只取出用戶端真的有送的欄位。
 -->
 
 ---

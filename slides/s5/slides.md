@@ -642,11 +642,13 @@ class: section-slide
   <div class="sec-num">05</div>
   <h2>Cookie 與瀏覽器儲存</h2>
   <div class="sec-sub">Set-Cookie · Cookie 屬性 · localStorage</div>
+  <div v-click style="margin-top:28px;display:inline-block;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35);border-radius:14px;padding:10px 22px;font-size:20px;">🍪 同學：「老師，Cookie 可以吃嗎？」<br><span style="font-size:16px;opacity:.85;">（不能吃，但網站很愛吃：每次請求都會把它一起帶過去）</span></div>
 </div>
 
 <!--
 【0 分鐘】
-直接進入下一頁。
+先問大家：Cookie 翻成中文是餅乾，網站的 Cookie 可以吃嗎？按一下揭曉。
+冷知識：這個名字來自早期程式設計師說的 magic cookie，指「拿著它就能證明身分的一小段資料」，1994 年網景（Netscape）的工程師把這個詞用在瀏覽器上。
 -->
 
 ---
@@ -670,7 +672,7 @@ class: section-slide
 </div>
 
 <!--
-【4 分鐘】
+【3 分鐘】
 Cookie 解決的就是「無狀態」的問題。S1 提過 Cookie，今天看它實際的 Header。
 重點是「自動」：這是它方便的地方，也是第 10 單元 CSRF 風險的來源。
 -->
@@ -710,7 +712,7 @@ def visit(response: Response,
 <div class="tip-box" style="margin-top:12px;"><div class="tip-icon">✍️</div><div><b>練習：</b>瀏覽器打開 <code>/visit</code>，重新整理幾次。再到 F12 → <b>Application</b> → <b>Cookies</b> 找到它，把值改成 100 再重新整理，會發生什麼事？</div></div>
 
 <!--
-【4 分鐘】
+【3 分鐘】
 練習的答案：會變成 101。這證明 Cookie 存在使用者的電腦上，使用者可以任意修改。
 所以 Cookie 裡不能直接放「我是管理員」這種資料，伺服器必須能驗證內容沒被改過，這就是之後 JWT 簽章要解決的問題。
 -->
@@ -734,7 +736,7 @@ def visit(response: Response,
 <div class="tip-box" style="margin-top:14px;"><div class="tip-icon">🛡️</div><div><b>HttpOnly</b> 防的是 XSS：就算網站被插入惡意 JavaScript，也偷不到登入 Cookie。</div></div>
 
 <!--
-【6 分鐘】
+【5 分鐘】
 XSS：攻擊者想辦法讓你的網頁執行他的 JavaScript，例如在留言板留下一段程式。如果登入憑證能被 JavaScript 讀到，就會被偷走。
 SameSite：防 CSRF。CSRF 是在別的網站偷偷對你的網站發請求，因為 Cookie 會自動帶上，伺服器以為是你本人。Lax 會擋掉大部分這類請求。
 這兩個名詞第 10 單元會再出現。
@@ -767,10 +769,50 @@ localStorage.removeItem("theme");          // 刪
 </div>
 
 <!--
-【6 分鐘】
+【5 分鐘】
 S2 做過深色模式，如果用 localStorage 記住使用者的選擇，下次打開就會維持深色。
 三種都存在使用者電腦上，使用者都能看到、修改。差別是「誰能讀」和「會不會自動送出」，這決定了登入憑證要放哪裡，第 10 單元再比較。
 可以請學生在 F12 → Application 看看常用網站的 localStorage 裡存了什麼。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">🦹</div><div><h2>Cookie 安全、localStorage 不安全？</h2><div class="pt-sub">為什麼常說 HttpOnly Cookie 比較安全：假設網站被插入了一段惡意 JavaScript（XSS）</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid grid-cols-2 gap-5" style="margin-top:8px;align-items:start;">
+<div class="code-window sm">
+<div class="cw-bar"><div class="cw-title">❌ Token 放在 localStorage</div></div>
+
+```js
+// 惡意程式只要一行就讀得到
+localStorage.getItem("token");
+// → "eyJhbGciOi..."，可以整個帶走
+```
+
+</div>
+<div class="code-window sm">
+<div class="cw-bar"><div class="cw-title">✅ Token 放在 HttpOnly Cookie</div></div>
+
+```js
+// JavaScript 根本看不到它
+document.cookie;
+// → ""（HttpOnly 的 Cookie 不會出現）
+```
+
+</div>
+</div>
+
+<div class="grid grid-cols-2 gap-5" style="margin-top:12px;">
+  <div class="tip-box"><div class="tip-icon">🔓</div><div><b>localStorage：</b>同一個網頁上的<b>任何 JS</b> 都能讀，包括被插入的惡意程式和有問題的第三方套件。Token 被帶走後，壞人在自己的電腦上就能冒用你。</div></div>
+  <div class="tip-box"><div class="tip-icon">🔒</div><div><b>HttpOnly Cookie：</b>只有瀏覽器自己會在請求時帶上，JS 拿不走。但它<b>不是自動安全</b>：還要加 <code>Secure</code>、<code>SameSite</code> 防 CSRF。</div></div>
+</div>
+
+<!--
+【4 分鐘】
+重點是「偷得走」和「偷不走」的差別：XSS 發生時，localStorage 的 Token 可以被整個帶走，壞人之後在自己的電腦上想用多久就用多久（直到過期）；HttpOnly Cookie 帶不走，壞人只能趁你開著頁面時，借你的瀏覽器發請求，傷害範圍比較小。
+所以真正的根本是防止 XSS。不管存哪裡，網站被插入惡意程式都是大問題。
+這頁和第 10 單元「Token 要存在哪裡？」是同一件事，到時候會再比較一次。
 -->
 
 ---
