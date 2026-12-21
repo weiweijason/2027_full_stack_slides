@@ -1,0 +1,39 @@
+{
+  "course": {
+    "name": "2027 冬季營",
+    "semester": "2027 Winter",
+    "description": "從零開始學網站開發"
+  },
+  "lessons": [
+    {
+      "id": "s1",
+      "title": "認識網站與開發環境建置",
+      "date": "",
+      "enabled": true
+    },
+    {
+      "id": "s2",
+      "title": "HTML 與 CSS 基礎",
+      "date": "",
+      "enabled": false
+    },
+    {
+      "id": "s3",
+      "title": "第三堂課",
+      "date": "",
+      "enabled": false
+    },
+    {
+      "id": "s4",
+      "title": "第四堂課",
+      "date": "",
+      "enabled": false
+    },
+    {
+      "id": "s5",
+      "title": "第五堂課",
+      "date": "",
+      "enabled": false
+    }
+  ]
+}

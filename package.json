@@ -1,0 +1,14 @@
+{
+  "name": "2027-sssun-winter-camp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev",
+    "build": "node scripts/build.mjs",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@slidev/cli": "^52.20.1",
+    "@slidev/theme-default": "^0.25.0"
+  }
+}

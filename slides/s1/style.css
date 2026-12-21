@@ -1,0 +1,646 @@
+/* ============================================================
+   S1 課程簡報 — 自訂主題樣式
+   認識網站與開發環境建置
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  /* 色彩系統 */
+  --c-bg1: #f6f8fc;
+  --c-bg2: #eef2ff;
+  --c-text1: #0f172a;
+  --c-text2: #475569;
+  --c-text3: #94a3b8;
+  --c-primary: #4f46e5;
+  --c-primary-light: #6366f1;
+  --c-accent: #06b6d4;
+  --c-accent2: #7c3aed;
+  --c-success: #10b981;
+  --c-warning: #f59e0b;
+  --c-danger: #ef4444;
+  --c-border: #e2e8f0;
+  --c-card: #ffffff;
+
+  --gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #a855f7 100%);
+  --gradient-soft: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
+  --gradient-cyan: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 16px rgba(79, 70, 229, 0.10), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 12px 40px rgba(79, 70, 229, 0.16), 0 4px 12px rgba(15, 23, 42, 0.06);
+
+  --radius: 18px;
+  --radius-sm: 12px;
+}
+
+/* ---------- 全域 ---------- */
+html, body {
+  font-family: 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+}
+
+.slidev-layout {
+  font-family: 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+}
+
+/* 背景 */
+.vbs-bg {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(124, 58, 237, 0.10), transparent 60%),
+    radial-gradient(1000px 500px at -10% 110%, rgba(6, 182, 212, 0.10), transparent 60%),
+    linear-gradient(160deg, var(--c-bg1) 0%, var(--c-bg2) 100%);
+}
+
+/* 標題預設 */
+.slidev-layout h1 {
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+.slidev-layout h2 {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* 頁面標題列 */
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.page-title .pt-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 24px;
+  box-shadow: var(--shadow-md);
+  flex-shrink: 0;
+}
+.page-title h2 {
+  font-size: 36px;
+  margin: 0;
+  color: var(--c-text1);
+}
+.page-title .pt-sub {
+  font-size: 15px;
+  color: var(--c-text2);
+  font-weight: 500;
+  margin-top: 6px;
+}
+.title-underline {
+  height: 5px;
+  width: 96px;
+  border-radius: 999px;
+  background: var(--gradient);
+  margin: 10px 0 8px;
+}
+
+/* ---------- 卡片 ---------- */
+.card {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 13px 18px;
+  transition: all .25s ease;
+}
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+.card .card-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 8px;
+  color: #fff;
+}
+.card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 6px;
+  color: var(--c-text1);
+}
+.card p, .card li {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--c-text2);
+  margin: 0;
+}
+
+/* 色彩變體 */
+.tint-indigo { background: var(--gradient); }
+.tint-cyan   { background: var(--gradient-cyan); }
+.tint-green  { background: linear-gradient(135deg, #10b981, #059669); }
+.tint-amber  { background: linear-gradient(135deg, #f59e0b, #f97316); }
+.tint-rose   { background: linear-gradient(135deg, #f43f5e, #e11d48); }
+.tint-slate  { background: linear-gradient(135deg, #64748b, #475569); }
+
+/* ---------- 標籤 / 徽章 ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--gradient-soft);
+  color: var(--c-primary);
+  border: 1px solid rgba(79, 70, 229, 0.18);
+}
+.badge.solid {
+  background: var(--gradient);
+  color: #fff;
+  border: none;
+}
+
+/* ---------- 清單 ---------- */
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--c-text1);
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  box-shadow: var(--shadow-sm);
+}
+.check-list li .ck {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--gradient);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  margin-top: 1px;
+}
+
+/* 編號清單 */
+.num-list {
+  list-style: none;
+  counter-reset: n;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.num-list li {
+  counter-increment: n;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--c-text1);
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  box-shadow: var(--shadow-sm);
+}
+.num-list li::before {
+  content: counter(n);
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--gradient);
+  color: #fff;
+  font-weight: 800;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- 流程 ---------- */
+.flow {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.flow .step {
+  flex: 1;
+  min-width: 120px;
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  padding: 12px 10px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+.flow .step .s-icon {
+  font-size: 26px;
+  margin-bottom: 6px;
+  display: block;
+}
+.flow .step .s-label {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--c-text1);
+}
+.flow .step .s-desc {
+  font-size: 15px;
+  color: var(--c-text2);
+  margin-top: 4px;
+}
+.flow .arrow {
+  align-self: center;
+  font-size: 26px;
+  color: var(--c-primary);
+  font-weight: 700;
+}
+
+/* ---------- 狀態碼 ---------- */
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.status-card {
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-left: 6px solid var(--c-primary);
+  box-shadow: var(--shadow-sm);
+}
+.status-card .code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 26px;
+  font-weight: 700;
+}
+.status-card .name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--c-text1);
+  margin: 4px 0;
+}
+.status-card .desc {
+  font-size: 15px;
+  color: var(--c-text2);
+  line-height: 1.5;
+}
+.st-2xx { border-left-color: var(--c-success); }
+.st-2xx .code { color: var(--c-success); }
+.st-3xx { border-left-color: var(--c-warning); }
+.st-3xx .code { color: var(--c-warning); }
+.st-4xx { border-left-color: var(--c-danger); }
+.st-4xx .code { color: var(--c-danger); }
+.st-5xx { border-left-color: #ef4444; }
+.st-5xx .code { color: #dc2626; }
+
+/* ---------- 程式碼區塊 ---------- */
+pre, code {
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+}
+.code-window {
+  background: #0f172a;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid #1e293b;
+}
+.code-window .cw-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #1e293b;
+}
+.code-window .cw-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.code-window .cw-title {
+  margin-left: 8px;
+  color: #94a3b8;
+  font-size: 13px;
+  font-family: 'JetBrains Mono', monospace;
+}
+.code-window pre {
+  margin: 0;
+  padding: 12px 16px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #e2e8f0;
+  overflow-x: auto;
+}
+
+/* ---------- 章節分隔頁 ---------- */
+.section-slide {
+  background: var(--gradient) !important;
+  color: #fff;
+}
+.section-slide .sec-num {
+  font-size: 120px;
+  font-weight: 900;
+  opacity: 0.25;
+  line-height: 1;
+  font-family: 'JetBrains Mono', monospace;
+}
+.section-slide h2 {
+  font-size: 56px;
+  font-weight: 900;
+  color: #fff;
+  margin: 10px 0;
+}
+.section-slide .sec-sub {
+  font-size: 22px;
+  opacity: 0.9;
+  font-weight: 400;
+}
+
+/* ---------- 封面 ---------- */
+.cover-slide {
+  background:
+    radial-gradient(900px 500px at 80% 10%, rgba(255,255,255,0.18), transparent 55%),
+    radial-gradient(700px 500px at 10% 90%, rgba(6,182,212,0.35), transparent 55%),
+    var(--gradient) !important;
+  color: #fff;
+}
+.cover-slide .cover-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.35);
+  backdrop-filter: blur(6px);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 26px;
+}
+.cover-slide h1 {
+  font-size: 64px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.15;
+  margin: 0 0 18px;
+  text-shadow: 0 4px 24px rgba(0,0,0,0.15);
+}
+.cover-slide .cover-sub {
+  font-size: 24px;
+  opacity: 0.95;
+  font-weight: 400;
+  margin-bottom: 40px;
+}
+.cover-slide .cover-meta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.cover-slide .cover-meta .m-chip {
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 裝飾圓形 */
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.25);
+}
+
+/* ---------- 結尾頁 ---------- */
+.end-slide {
+  background: var(--gradient) !important;
+  color: #fff;
+  text-align: center;
+}
+.end-slide h1 {
+  font-size: 72px;
+  font-weight: 900;
+  color: #fff;
+}
+.end-slide p {
+  font-size: 24px;
+  opacity: 0.92 !important;
+}
+
+/* ---------- 兩欄 ---------- */
+.two-col-gap {
+  gap: 24px;
+}
+
+/* 小標 */
+.mini-label {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--c-primary);
+  margin-bottom: 6px;
+}
+
+/* 提示框 */
+.tip-box {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--gradient-soft);
+  border: 1px solid rgba(79,70,229,0.18);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 17px;
+  color: var(--c-text1);
+  line-height: 1.5;
+}
+.tip-box .tip-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+/* 頁碼 / 頁尾 */
+.slidev-layout .footer-note {
+  display: none;
+}
+
+/* ---------- 表格 ---------- */
+.slidev-layout table.cmp {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+  line-height: 1.45;
+  margin: 0;
+}
+.slidev-layout table.cmp th {
+  text-align: left;
+  font-weight: 700;
+  color: var(--c-primary);
+  padding: 6px 12px;
+  border-bottom: 2px solid var(--c-primary);
+}
+.slidev-layout table.cmp td {
+  padding: 7px 12px;
+  color: var(--c-text1);
+  border-bottom: 1px solid var(--c-border);
+}
+.slidev-layout table.cmp .rest td {
+  color: var(--c-text2);
+  background: var(--c-bg1);
+  padding: 3px 12px;
+}
+.slidev-layout table.cmp.mini th,
+.slidev-layout table.cmp.mini td {
+  font-size: 14px;
+  padding: 2px 10px;
+}
+
+/* ---------- 網址拆解 ---------- */
+.url-bar {
+  background: #0f172a;
+  border-radius: var(--radius-sm);
+  padding: 14px 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 26px;
+  text-align: center;
+}
+
+/* ---------- 問答 ---------- */
+.qa .q {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--c-text1);
+  margin-top: 20px;
+}
+.qa .a {
+  font-size: 17px;
+  color: var(--c-text1);
+  background: var(--c-bg2);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  margin-top: 8px;
+}
+
+/* ---------- 按鈕示範 ---------- */
+.demo-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.demo-btn {
+  background: #4f46e5;
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.raw-btn {
+  background: #efefef;
+  border: 1px solid #767676;
+  color: #000;
+  padding: 1px 6px;
+  font-size: 14px;
+}
+.demo-count {
+  margin-left: 14px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--c-text1);
+}
+
+/* ---------- RWD 示意 ---------- */
+.rwd {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+}
+.rwd > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.rwd span { color: var(--c-text2); }
+.dev {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  margin-bottom: 8px;
+  border: 3px solid var(--c-text1);
+  border-radius: 10px;
+  height: 130px;
+}
+.dev i { background: #a5b4fc; border-radius: 4px; }
+.dev-pc { width: 230px; grid-template-columns: repeat(4, 1fr); }
+.dev-pad { width: 130px; grid-template-columns: repeat(2, 1fr); }
+.dev-phone { width: 72px; }
+
+/* ---------- 三方流程 ---------- */
+.lanes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px 14px;
+}
+.lanes .lane-h {
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  border-radius: 8px;
+  padding: 5px;
+}
+.lanes .cell {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 16px;
+  color: var(--c-text1);
+}
+.lanes .cell b { color: var(--c-primary); margin-right: 8px; }
+
+/* ---------- 休息頁 ---------- */
+.break-slide {
+  background: var(--c-bg2);
+  color: var(--c-text1);
+  text-align: center;
+}
+.break-slide .break-icon { font-size: 72px; line-height: 1.3; }
+.break-slide p { font-size: 20px; opacity: 1 !important; color: var(--c-text2); }
+
+/* ---------- 緊湊編號清單 ---------- */
+.num-list.tight { gap: 7px; }
+.num-list.tight li { padding: 6px 14px; align-items: center; }
+
+/* 取消佈景主題預設的清單縮排 */
+.slidev-layout .num-list li,
+.slidev-layout .check-list li { margin-left: 0; }

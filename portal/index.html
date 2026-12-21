@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>課程簡報</title>
+  <style>
+    :root { --bg: #f6f8fc; --card: #fff; --text: #0f172a; --muted: #475569; --line: #dbe2ee; --primary: #4f46e5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif; line-height: 1.6; }
+    main { max-width: 760px; margin: 0 auto; padding: 72px 20px; }
+    h1 { margin: 4px 0 8px; font-size: clamp(2rem, 6vw, 2.75rem); line-height: 1.25; }
+    p { margin: 0; color: var(--muted); }
+    #semester { color: var(--primary); font-weight: 700; }
+    ul { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 12px; }
+    a { display: flex; align-items: center; gap: 20px; padding: 20px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; color: inherit; text-decoration: none; }
+    a:hover, a:focus-visible { border-color: var(--primary); }
+    a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .id { color: var(--primary); font-weight: 700; }
+    .title { flex: 1; font-size: 1.125rem; font-weight: 700; }
+    time { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+    #status { margin-top: 40px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="semester"></p>
+    <h1 id="name">課程簡報</h1>
+    <p id="description"></p>
+    <ul id="lessons"></ul>
+    <p id="status" role="status">載入中…</p>
+  </main>
+  <script type="module">
+    const $ = (id) => document.getElementById(id);
+    const el = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text });
+
+    try {
+      const response = await fetch('./courses.json', { cache: 'no-cache' });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const { course, lessons } = await response.json();
+
+      document.title = course.name;
+      for (const key of ['name', 'semester', 'description']) $(key).textContent = course[key] ?? '';
+
+      for (const lesson of lessons) {
+        const link = el('a', '', '');
+        link.href = `./${lesson.id}/`;
+        link.append(el('span', 'id', lesson.id.toUpperCase()), el('span', 'title', lesson.title));
+        if (lesson.date) link.append(el('time', '', lesson.date));
+        const item = document.createElement('li');
+        item.append(link);
+        $('lessons').append(item);
+      }
+      $('status').textContent = lessons.length ? '' : '目前沒有公開的課程。';
+    } catch (error) {
+      console.error(error);
+      $('status').textContent = '課程清單載入失敗，請重新整理頁面。';
+    }
+  </script>
+</body>
+</html>
