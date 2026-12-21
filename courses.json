@@ -19,9 +19,9 @@
     },
     {
       "id": "s3",
-      "title": "第三堂課",
+      "title": "Python 程式設計基礎與 AI 協作",
       "date": "",
-      "enabled": false
+      "enabled": true
     },
     {
       "id": "s4",
