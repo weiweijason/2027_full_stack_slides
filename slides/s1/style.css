@@ -644,3 +644,9 @@ pre, code {
 /* 取消佈景主題預設的清單縮排 */
 .slidev-layout .num-list li,
 .slidev-layout .check-list li { margin-left: 0; }
+
+/* 程式碼不使用連字（避免 => 顯示成箭頭符號，初學者照抄會出錯） */
+pre, code, .slidev-code, .anatomy, .url-bar {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
