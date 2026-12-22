@@ -133,11 +133,14 @@ S8 最後一頁講過：假資料的四個函式剛好對應 CRUD，就是為了
   </tbody>
 </table>
 
-<div class="tip-box" style="margin-top:14px;"><div class="tip-icon">🔁</div><div>好處：同一組 API，以後可以同時給網站、手機 App、LINE Bot 使用。</div></div>
+<div class="tip-box" style="margin-top:12px;"><div class="tip-icon">🔁</div><div>好處：同一組 API，以後可以同時給網站、手機 App、LINE Bot 使用。</div></div>
+
+<div class="fun-fact" style="margin-top:10px;"><div class="ff-icon">😂</div><div>AI 時代，工程師都在擔心失業，網路上已經想好退路了：<b>前端</b>轉<b>前台</b>，<b>後端</b>轉<b>後廚</b>。</div></div>
 
 <!--
 【4 分鐘】
 S8 第 7 單元講過「前端檢查、後端也要檢查」，今天會實際看到：前端沒擋住的錯誤，後端會回 422；沒權限的操作，後端會回 403。
+笑話接一句：AI 會寫程式，但看得懂程式、知道前後端怎麼分工、會檢查 AI 對不對的人，才不會被取代，這正是這門課要練的能力。
 -->
 
 ---
@@ -570,6 +573,46 @@ api 是第 6 單元會建立的共用設定（axios.create），這裡先當成 
 -->
 
 ---
+
+<div class="page-title"><div class="pt-icon">🙋</div><div><h2>第六個 Method：OPTIONS</h2><div class="pt-sub">你不會寫它，但打開 F12 的 Network，最常看到的就是它</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid gap-5" style="margin-top:6px;align-items:start;grid-template-columns:1.15fr 1fr;">
+<table class="cmp mini">
+  <thead><tr><th></th><th>GET、POST、PUT、DELETE</th><th>OPTIONS</th></tr></thead>
+  <tbody>
+    <tr><td><b>誰送的</b></td><td>我們的程式（Axios）</td><td><b>瀏覽器自動送</b></td></tr>
+    <tr><td><b>目的</b></td><td>查詢、新增、修改、刪除資料</td><td>先問一聲：「這個請求可以送嗎？」</td></tr>
+    <tr><td><b>Body</b></td><td>POST、PUT 有</td><td>沒有</td></tr>
+    <tr><td><b>FastAPI 要寫路由嗎</b></td><td>要</td><td>不用，<code>CORSMiddleware</code> 代為回答</td></tr>
+    <tr><td><b>失敗的話</b></td><td>看狀態碼</td><td>真正的請求不會送出，出現 <b>CORS 錯誤</b></td></tr>
+  </tbody>
+</table>
+<div>
+<div class="code-window sm xs">
+<div class="cw-bar"><div class="cw-title">實測：操作網站時 uvicorn 的紀錄（節錄）</div></div>
+<pre class="out" style="font-size:12px;">POST /auth/login          200  <span class="dim">← 表單登入：不用問</span>
+<span class="ok">OPTIONS /events?limit=50  200</span>  <span class="dim">← 帶 Token：先問</span>
+GET /events?limit=50      200
+<span class="ok">OPTIONS /events           200</span>  <span class="dim">← 送 JSON：先問</span>
+POST /events              201
+<span class="ok">OPTIONS /events/6         200</span>  <span class="dim">← PUT：先問</span>
+PUT /events/6             200</pre>
+</div>
+<div class="tip-box" style="margin-top:10px;"><div class="tip-icon">🔑</div><div>會先問的情況：帶 <code>Authorization</code> Header、送 JSON、用 PUT 或 DELETE。同一個網址問過之後，<b>600 秒內</b>不用再問。</div></div>
+</div>
+</div>
+
+<!--
+【4 分鐘】
+右邊是實際操作今天的網站時，後端 uvicorn 印出的紀錄：未登入時看列表沒有 OPTIONS；登入後，每個請求都帶 Authorization Header，所以會先問。
+登入用的是表單格式（S5），屬於「簡單請求」，不用先問。
+同一個網址問過之後會記住一段時間（max-age 600 秒），所以後面刪除 /events/6 時沒有再問一次。
+OPTIONS 本身也是一個正式的 HTTP Method，用來詢問伺服器支援什麼；現在最常看到它的地方就是 CORS 預檢。第 5 單元會再詳細看它的 Header。
+-->
+
+---
+
 
 <div class="page-title"><div class="pt-icon">🔍</div><div><h2><span class="tag get">GET</span> 查詢：Query 參數交給 params</h2><div class="pt-sub">不用自己拼 <code>?keyword=...&amp;limit=...</code></div></div></div>
 <div class="title-underline"></div>

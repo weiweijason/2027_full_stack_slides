@@ -1,0 +1,71 @@
+/* 與 S2 共用同一套簡報樣式 */
+@import '../s2/style.css';
+
+/* ---------- S2+：截圖 ---------- */
+.shot {
+  display: block;
+  max-width: 100%;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+}
+.shot-cap { font-size: 13px; color: #64748b; text-align: center; margin-top: 4px; }
+
+/* 緊湊表格 */
+.slidev-layout table.cmp.dense th,
+.slidev-layout table.cmp.dense td { padding: 4px 12px; font-size: 15px; }
+
+/* 時間軸 */
+.timeline { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.timeline .tl {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #7c3aed;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.timeline .tl b { display: block; font-size: 17px; color: #4c1d95; }
+.timeline .tl.now { border-top-color: #16a34a; background: #f0fdf4; }
+
+/* 程式碼視窗內較小字 */
+.code-window.sm .slidev-code { font-size: 12.5px !important; line-height: 1.45 !important; }
+.code-window.xs .slidev-code { font-size: 11.5px !important; line-height: 1.4 !important; }
+
+/* 小提醒 */
+.fun-fact { display: flex; gap: 12px; align-items: flex-start; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 12px; padding: 10px 16px; font-size: 16px; color: #7c2d12; line-height: 1.6; }
+.fun-fact .ff-icon { font-size: 22px; line-height: 1.4; }
+
+/* ---------- 和 AI 的對話示意（與 S3 相同） ---------- */
+.chat { display: flex; flex-direction: column; gap: 10px; }
+.chat .me,
+.chat .ai {
+  padding: 10px 16px;
+  font-size: 16px;
+  line-height: 1.55;
+  max-width: 92%;
+  box-shadow: var(--shadow-sm);
+}
+.chat .me {
+  align-self: flex-end;
+  background: var(--gradient);
+  color: #fff;
+  border-radius: 16px 16px 4px 16px;
+}
+.chat .ai {
+  align-self: flex-start;
+  background: #fff;
+  color: var(--c-text1);
+  border: 1px solid var(--c-border);
+  border-radius: 16px 16px 16px 4px;
+}
+.chat .who { font-size: 12px; font-weight: 700; opacity: .75; margin-bottom: 2px; }
+.chat code { font-size: 14px; }
+.chat .me code { background: rgba(255,255,255,.2); color: #fff; }
+
+
+/* 終端機輸出 */
+.code-window pre.out { color: #e2e8f0; }
+.code-window pre.out .ok { color: #86efac; }
+.code-window pre.out .err { color: #fca5a5; }

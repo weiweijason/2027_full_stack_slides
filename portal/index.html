@@ -45,7 +45,7 @@
       for (const lesson of lessons) {
         const link = el('a', '', '');
         link.href = `./${lesson.id}/`;
-        link.append(el('span', 'id', lesson.id.toUpperCase()), el('span', 'title', lesson.title));
+        link.append(el('span', 'id', lesson.label ?? lesson.id.toUpperCase()), el('span', 'title', lesson.title));
         if (lesson.date) link.append(el('time', '', lesson.date));
         const item = document.createElement('li');
         item.append(link);

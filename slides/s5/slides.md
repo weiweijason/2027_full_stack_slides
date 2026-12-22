@@ -52,7 +52,7 @@ class: cover-slide
     <tr><td><b>6　登入的觀念</b></td><td>認證與授權、Session 與 Token</td><td></td><td>15</td></tr>
     <tr><td><b>7　密碼儲存</b></td><td>雜湊、不能存明碼</td><td>挑戰 AI：用 MD5 可以嗎？</td><td>10</td></tr>
     <tr><td><b>8　JWT</b></td><td>結構、簽章、到期時間、金鑰</td><td>AI 常把秘密放進 Token</td><td>20</td></tr>
-    <tr><td><b>9　實作登入 API</b></td><td>註冊、登入、保護 API</td><td></td><td>20</td></tr>
+    <tr><td><b>9　實作登入 API</b></td><td>註冊、登入、保護 API、Postman</td><td></td><td>35</td></tr>
     <tr><td><b>10　前端與登出</b></td><td>fetch、Token 存哪裡、登出、CORS</td><td>AI 常用 <code>*</code> 解決 CORS</td><td>20</td></tr>
   </tbody>
 </table>
@@ -1208,7 +1208,7 @@ class: section-slide
 <div style="position:relative;z-index:2;">
   <div class="sec-num">09</div>
   <h2>實作登入 API</h2>
-  <div class="sec-sub">註冊 · 登入 · 保護 API</div>
+  <div class="sec-sub">註冊 · 登入 · 保護 API · Postman</div>
 </div>
 
 <!--
@@ -1431,6 +1431,223 @@ owner 由伺服器從 Token 取得，不是讓用戶端自己填，否則任何�
 <!--
 【2 分鐘】
 API 旁邊有鎖頭圖示的，就是需要登入的 API。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">📮</div><div><h2>Postman：API 測試的專業工具</h2><div class="pt-sub">Swagger UI 很方便，但真正的開發工作會用更完整的工具</div></div></div>
+<div class="title-underline"></div>
+
+<table class="cmp" style="margin-top:6px;">
+  <thead><tr><th></th><th>瀏覽器網址列</th><th>Swagger UI</th><th>curl</th><th>Postman</th></tr></thead>
+  <tbody>
+    <tr><td><b>能送的 Method</b></td><td>只有 GET</td><td>全部</td><td>全部</td><td>全部</td></tr>
+    <tr><td><b>自訂 Header、Cookie</b></td><td>❌</td><td>有限</td><td>✅ 要背參數</td><td>✅ 用表格填</td></tr>
+    <tr><td><b>存起來重複使用</b></td><td>❌</td><td>❌ 重新整理就沒了</td><td>存成腳本</td><td>✅ Collection</td></tr>
+    <tr><td><b>切換本機／正式環境</b></td><td>❌</td><td>❌</td><td>手動改網址</td><td>✅ Environment</td></tr>
+    <tr><td><b>自動檢查結果</b></td><td>❌</td><td>❌</td><td>自己寫判斷</td><td>✅ 測試腳本</td></tr>
+    <tr><td><b>測別人的 API</b></td><td>只能 GET</td><td>❌ 要對方有提供</td><td>✅</td><td>✅</td></tr>
+  </tbody>
+</table>
+
+<div class="tip-box" style="margin-top:12px;"><div class="tip-icon">💡</div><div><b>Swagger UI</b> 是 FastAPI 附送的「說明書加試用品」；<b>Postman</b> 是你自己的「工具箱」，任何 API 都能測，還能把測試存下來。</div></div>
+
+<!--
+【3 分鐘】
+Postman 是一個 API 用戶端（API Client）：它不是瀏覽器，也不是後端，而是專門用來「送請求、看回應」的程式，有桌面版和網頁版。
+到 postman.com 下載桌面版。不登入也能用精簡版（資料只存在自己電腦）；登入後才能使用 Collection、Environment 等完整功能。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">🧭</div><div><h2>Postman 畫面導覽</h2><div class="pt-sub">上半部是請求，下半部是回應：和 S5 第一單元講的四個部分完全對應</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid gap-5" style="margin-top:6px;align-items:start;grid-template-columns:1.45fr 1fr;">
+<div class="pm" v-pre>
+  <div class="pm-top"><span>活動管理 API › 登入</span><span class="pm-env">本機 ▾</span></div>
+  <div class="pm-req"><span class="pm-method post">POST</span><span class="pm-url"><span class="var">{{baseUrl}}</span>/auth/login</span><span class="pm-send">Send</span></div>
+  <div class="pm-tabs"><span>Params</span><span>Authorization</span><span>Headers</span><span class="on">Body</span><span>Scripts</span></div>
+  <div class="pm-kv"><span class="k">○ x-www-form-urlencoded</span><span></span><span class="k">username</span><span>xiaoming</span><span class="k">password</span><span>••••••••</span></div>
+  <div class="pm-resp"><span>Body · Cookies · Headers · Test Results</span><span class="st">200 OK</span></div>
+  <pre class="pm-json">{
+  "access_token": "eyJhbGciOi...",
+  "token_type": "bearer"
+}</pre>
+</div>
+<table class="cmp mini">
+  <thead><tr><th>區域</th><th>用途</th></tr></thead>
+  <tbody>
+    <tr><td><b>Method＋網址</b></td><td>選 POST，填網址</td></tr>
+    <tr><td><b>Authorization</b></td><td>選 Bearer Token，自動加 Header</td></tr>
+    <tr><td><b>Headers</b></td><td>自己加任何 Header</td></tr>
+    <tr><td><b>Body</b></td><td>JSON 選 raw；表單選 x-www-form-urlencoded；檔案選 form-data</td></tr>
+    <tr><td><b>Scripts</b></td><td>送出前、收到後自動執行的 JS</td></tr>
+    <tr><td><b>回應</b></td><td>狀態碼、時間、Body、Cookies、Headers</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!--
+【3 分鐘】
+左邊是示意畫面，實際版面會隨 Postman 版本略有不同。
+Body 的三種選項，正好對應第 3 單元的三種格式：JSON、表單、檔案上傳。
+登入 API 要選 x-www-form-urlencoded，因為 OAuth2PasswordRequestForm 收的是表單；選成 raw JSON 會得到 422，和 Swagger UI 的情況一樣。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">🌍</div><div><h2>Environment：同一份請求，換個環境就能用</h2><div class="pt-sub">用變數取代寫死的網址和 Token</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid grid-cols-2 gap-5" style="margin-top:6px;align-items:start;" v-pre>
+<div>
+<table class="cmp mini">
+  <thead><tr><th>變數</th><th>環境：本機</th><th>環境：正式機</th></tr></thead>
+  <tbody>
+    <tr><td><code>baseUrl</code></td><td><code>http://127.0.0.1:8000</code></td><td><code>https://你的網域</code></td></tr>
+    <tr><td><code>token</code></td><td>登入後自動存入</td><td>登入後自動存入</td></tr>
+  </tbody>
+</table>
+<div class="mini-label" style="margin-top:14px;">請求裡用兩個大括號引用</div>
+<div class="code-window">
+<div class="cw-bar"><div class="cw-title">網址</div></div>
+<pre class="out">GET {{baseUrl}}/events
+GET {{baseUrl}}/auth/me</pre>
+</div>
+</div>
+<div>
+  <ul class="check-list">
+    <li><span class="ck">1</span><span>右上角下拉選單切換環境，<b>所有請求一起換</b></span></li>
+    <li><span class="ck">2</span><span>不用在每個請求裡複製貼上 Token</span></li>
+    <li><span class="ck">3</span><span>網址改了，只要改一個地方</span></li>
+  </ul>
+  <div class="tip-box" style="margin-top:12px;"><div class="tip-icon">🔁</div><div>就像 C/C++ 的 <code>#define BASE_URL</code>：值寫在一個地方，到處引用。S10 部署時的環境變數也是同一個概念。</div></div>
+</div>
+</div>
+
+<!--
+【3 分鐘】
+Postman 的變數有好幾層：Global、Collection、Environment。今天只用 Environment 就夠了。
+變數也可以放在 Header 和 Body 裡，寫法都是兩個大括號包住變數名稱。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">🤖</div><div><h2>實作：登入後自動存 Token</h2><div class="pt-sub">在登入請求的 Scripts → Post-response 寫三行 JavaScript</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid gap-5" style="margin-top:4px;align-items:start;grid-template-columns:1.25fr 1fr;">
+<div>
+<div class="code-window sm">
+<div class="cw-bar"><div class="cw-title">POST /auth/login → Scripts → Post-response</div></div>
+
+```js
+const data = pm.response.json();
+pm.environment.set("token", data.access_token);
+
+pm.test("登入成功", () => {
+    pm.response.to.have.status(200);
+});
+```
+
+</div>
+<div class="code-window sm" style="margin-top:8px;" v-pre>
+<div class="cw-bar"><div class="cw-title">GET /auth/me → Authorization</div></div>
+<pre class="out">Auth Type：Bearer Token
+Token：    {{token}}
+<span class="dim">實際送出：Authorization: Bearer eyJhbGciOi...</span></pre>
+</div>
+</div>
+<div>
+  <ol class="num-list tight">
+    <li><span>選好「本機」環境，送出 <b>POST /auth/login</b></span></li>
+    <li><span>腳本把 <code>access_token</code> 存進變數 <code>token</code></span></li>
+    <li><span>送出 <b>GET /auth/me</b>，自動帶上 Token</span></li>
+    <li><span>Token 過期了？重新登入一次就好</span></li>
+  </ol>
+  <table class="cmp mini" style="margin-top:10px;">
+    <thead><tr><th>情況</th><th>回應</th></tr></thead>
+    <tbody>
+      <tr><td>有 Token</td><td><b>200</b> <code>{"username": "xiaoming"}</code></td></tr>
+      <tr><td>沒選 Bearer Token</td><td><b>401</b> Not authenticated</td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+
+<!--
+【5 分鐘】
+pm 是 Postman 提供的物件：pm.response.json() 把回應的 Body 轉成物件，pm.environment.set 把值存進目前的環境，pm.test 定義一個測試，結果會出現在 Test Results 分頁。
+舊版 Postman 把這裡叫做 Tests 分頁，網路上的舊教學也會寫 postman.setEnvironmentVariable，那是已經淘汰的寫法，看到 AI 給這個寫法要知道它過時了。
+小技巧：在 Collection 層級設定 Authorization 為 Bearer Token，底下每個請求選 Inherit auth from parent，就不用每個請求都設定一次。
+練習：用同樣的方式測 POST /events（Body 選 raw → JSON）和 DELETE，確認 401、403、204 都和 Swagger UI 測到的一樣。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">🗂️</div><div><h2>Collection 與 Cookie</h2><div class="pt-sub">把請求存成一份「可以執行的 API 文件」</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid grid-cols-2 gap-5" style="margin-top:6px;align-items:start;">
+<div>
+  <div class="mini-label">📁 Collection：一個專案一個資料夾</div>
+  <ul class="check-list">
+    <li><span class="ck">1</span><span>依照功能分資料夾：帳號、活動</span></li>
+    <li><span class="ck">2</span><span><b>Run collection</b>：照順序執行全部請求，一次看完所有測試結果</span></li>
+    <li><span class="ck">3</span><span><b>匯出成 JSON 檔</b>，放進專案的 Git，組員匯入就能測</span></li>
+    <li><span class="ck">4</span><span><b>History</b>：送過的請求都有紀錄，可以找回來</span></li>
+  </ul>
+</div>
+<div>
+  <div class="mini-label">🍪 Cookie：和瀏覽器一樣自動處理</div>
+  <ul class="check-list">
+    <li><span class="ck">1</span><span>收到 <code>Set-Cookie</code>，Postman 會自動保存</span></li>
+    <li><span class="ck">2</span><span>下次請求同一個網站，自動帶上 Cookie</span></li>
+    <li><span class="ck">3</span><span>回應的 <b>Cookies</b> 分頁看收到什麼；網址列下方的 <b>Cookies</b> 可以查看、修改、刪除</span></li>
+  </ul>
+  <div class="tip-box" style="margin-top:10px;"><div class="tip-icon">✍️</div><div><b>練習：</b>用 Postman 呼叫第 5 單元的 <code>/visit</code> 三次，再把 Cookie 改成 100，看看結果。</div></div>
+</div>
+</div>
+
+<!--
+【3 分鐘】
+Collection 加上測試腳本，就是一份「會自己檢查的 API 規格書」，和 S4 作業的 API_SPEC.md 互相搭配：規格書寫給人看，Collection 讓機器執行。
+Cookie 練習的結果和瀏覽器一樣，會變成 101，再次證明 Cookie 是用戶端可以任意修改的。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">🧰</div><div><h2>其他選擇與安全提醒</h2><div class="pt-sub">工具很多，觀念都一樣：Method、網址、Header、Body</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid gap-5" style="margin-top:6px;align-items:start;grid-template-columns:1.15fr 1fr;">
+<table class="cmp mini">
+  <thead><tr><th>工具</th><th>特色</th></tr></thead>
+  <tbody>
+    <tr><td><b>Postman</b></td><td>功能最完整、教學最多，團隊協作需登入</td></tr>
+    <tr><td><b>Insomnia</b></td><td>介面簡潔，和 Postman 類似</td></tr>
+    <tr><td><b>Bruno</b></td><td>開源、離線，請求存成文字檔，適合放進 Git</td></tr>
+    <tr><td><b>Hoppscotch</b></td><td>開源，打開網頁就能用</td></tr>
+    <tr><td><b>Thunder Client</b></td><td>VS Code 擴充功能，不用離開編輯器</td></tr>
+    <tr><td><b>REST Client</b></td><td>VS Code 擴充功能，把請求寫在 <code>.http</code> 檔</td></tr>
+  </tbody>
+</table>
+<div>
+  <div class="tip-box"><div class="tip-icon">☁️</div><div><b>登入 Postman 後，Collection 和環境變數會同步到 Postman 的雲端。</b></div></div>
+  <ul class="check-list" style="margin-top:10px;">
+    <li><span class="ck">1</span><span>不要把正式環境的密碼、<code>SECRET_KEY</code> 放進共用的 Workspace</span></li>
+    <li><span class="ck">2</span><span>敏感的值只填在 <b>Current value</b>（只存在自己電腦），不要填 Initial value（會分享給組員）</span></li>
+    <li><span class="ck">3</span><span>Workspace 不要設成 <b>Public</b>，曾有不少公司的金鑰因此外流</span></li>
+  </ul>
+</div>
+</div>
+
+<!--
+【3 分鐘】
+介紹這麼多工具，是要讓學生知道：工具只是介面，背後都是同一套 HTTP。學會 S5 第一單元的四個部分，換哪個工具都能上手。
+資安研究人員多次發現公開的 Postman Workspace 裡有真實的 API 金鑰和密碼，這和 S2 提醒的「GitHub 公開儲存庫不要放個人資料」是同一件事。
+Postman 免費方案的人數與功能限制常調整（第三方資料指出 2026 年起免費方案只限 1 人），團隊要用之前請到官方價格頁確認。
 -->
 
 ---

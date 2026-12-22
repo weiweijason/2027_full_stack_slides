@@ -650,3 +650,8 @@ pre, code, .slidev-code, .anatomy, .url-bar {
   font-variant-ligatures: none;
   font-feature-settings: "liga" 0, "calt" 0;
 }
+
+/* ---------- 緊湊表格（與 S3 相同規則） ---------- */
+.slidev-layout table.cmp.dense th,
+.slidev-layout table.cmp.dense td { padding: 3px 12px; font-size: 16px; }
+.slidev-layout table.cmp.dense .rest td { padding: 1px 12px; }

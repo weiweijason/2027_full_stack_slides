@@ -36,7 +36,7 @@ class: cover-slide
 
 ---
 
-<div class="page-title"><div class="pt-icon">🗺️</div><div><h2>今日課程地圖（2 小時）</h2><div class="pt-sub">一邊學、一邊把「活動管理 API」的五支 API 做出來</div></div></div>
+<div class="page-title"><div class="pt-icon">🗺️</div><div><h2>今日課程地圖</h2><div class="pt-sub">一邊學、一邊把「活動管理 API」的五支 API 做出來</div></div></div>
 <div class="title-underline"></div>
 
 <table class="cmp dense" style="margin-top:4px;">
@@ -45,13 +45,13 @@ class: cover-slide
     <tr><td><b>1　API 是什麼</b></td><td>點餐比喻、為什麼需要 API</td><td>用 C++ 對照請 AI 解釋</td><td>10</td></tr>
     <tr><td><b>2　RESTful API</b></td><td>資源、網址設計、JSON</td><td>請 AI 審查你的網址設計</td><td>10</td></tr>
     <tr><td><b>3　HTTP Method</b></td><td>GET、POST、PUT、DELETE</td><td>挑戰 AI：GET 可以刪資料嗎？</td><td>12</td></tr>
-    <tr><td><b>4　安裝 FastAPI</b></td><td>venv、建立專案</td><td>AI 給的指令要對照官方文件</td><td>12</td></tr>
+    <tr><td><b>4　安裝 FastAPI</b></td><td>框架比較、venv、pip 與 uv</td><td>AI 給的指令要對照官方文件</td><td>20</td></tr>
     <tr><td><b>5　第一支 API</b></td><td>Hello API、執行與測試</td><td></td><td>8</td></tr>
     <tr class="rest"><td>休息</td><td></td><td></td><td>10</td></tr>
     <tr><td><b>6　Path 與 Query</b></td><td>GET /events、GET /events/{id}</td><td></td><td>10</td></tr>
     <tr><td><b>7　Request Body</b></td><td>JSON、POST /events</td><td>找出 AI 的 id 重複 Bug</td><td>10</td></tr>
     <tr><td><b>8　Pydantic</b></td><td>資料格式與驗證</td><td></td><td>10</td></tr>
-    <tr><td><b>9　狀態碼與錯誤</b></td><td>404、201、204、PUT、DELETE</td><td>挑戰 AI：錯誤也回 200？</td><td>10</td></tr>
+    <tr><td><b>9　狀態碼與錯誤</b></td><td>404、201、204、PUT、DELETE、Health Check</td><td>挑戰 AI：錯誤也回 200？</td><td>18</td></tr>
     <tr><td><b>10　Swagger UI</b></td><td>測試五支 API、作業說明</td><td>請 AI 列測試案例，你來補</td><td>15</td></tr>
   </tbody>
 </table>
@@ -428,7 +428,7 @@ class: section-slide
 <div style="position:relative;z-index:2;">
   <div class="sec-num">04</div>
   <h2>安裝 FastAPI</h2>
-  <div class="sec-sub">FastAPI 是什麼 · venv · 建立專案</div>
+  <div class="sec-sub">FastAPI 是什麼 · 框架比較 · venv · pip 與 uv</div>
 </div>
 
 <!--
@@ -447,18 +447,129 @@ class: section-slide
   <div class="card"><div class="card-icon tint-green">📖</div><h3>自動產生文件</h3><p>內建 Swagger UI 網頁，不用另外寫工具就能測試每一支 API。</p></div>
 </div>
 
-<table class="cmp mini" style="margin-top:16px;">
-  <thead><tr><th>Python 常見的後端框架</th><th>特色</th></tr></thead>
-  <tbody>
-    <tr><td><b>FastAPI</b></td><td>專門做 API、自動驗證與文件（今天使用）</td></tr>
-    <tr><td>Flask</td><td>輕量、彈性大，很多功能要自己加</td></tr>
-    <tr><td>Django</td><td>功能齊全，內建後台與資料庫工具，適合大型網站</td></tr>
-  </tbody>
-</table>
+<div class="tip-box" style="margin-top:16px;"><div class="tip-icon">🤔</div><div>Python 能寫後端的框架不只一個。為什麼這門課選 FastAPI？接下來三頁來比較。</div></div>
 
 <!--
 【3 分鐘】
 S1 介紹過後端語言和框架。今天選 FastAPI，因為它把「型態」用在檢查資料上，大家有 C/C++ 的型態概念會很好理解，而且自動產生的文件可以直接拿來測試。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">🐍</div><div><h2>Python 後端三大框架</h2><div class="pt-sub">Django、Flask、FastAPI：定位不同，沒有誰淘汰誰</div></div></div>
+<div class="title-underline"></div>
+
+<table class="cmp mini" style="margin-top:6px;">
+  <thead><tr><th style="width:110px;"></th><th>Django</th><th>Flask</th><th>FastAPI</th></tr></thead>
+  <tbody>
+    <tr><td><b>誕生</b></td><td>2005 年</td><td>2010 年</td><td>2018 年</td></tr>
+    <tr><td><b>定位</b></td><td>全功能（電池全包）</td><td>微框架，需要什麼自己加</td><td>專門做 API</td></tr>
+    <tr><td><b>內建</b></td><td>ORM、後台管理、會員、表單、範本</td><td>路由、範本，其他靠擴充套件</td><td>型態驗證、自動 API 文件</td></tr>
+    <tr><td><b>做 API</b></td><td>通常再加 Django REST Framework</td><td>自己處理 JSON 與驗證</td><td>內建，寫好函式就是 API</td></tr>
+    <tr><td><b>運作方式</b></td><td>WSGI，新版也支援 ASGI</td><td>WSGI（同步）</td><td>ASGI，原生支援 <code>async</code></td></tr>
+    <tr><td><b>適合</b></td><td>內容網站、需要後台的系統</td><td>小工具、想自己挑零件</td><td>前後端分離、給 App 用的 API</td></tr>
+  </tbody>
+</table>
+
+<div class="tip-box" style="margin-top:10px;"><div class="tip-icon">🔧</div><div><b>WSGI／ASGI</b>：Python 程式和伺服器之間的介面規格。ASGI 較新，等待資料庫時可以先處理別的請求。</div></div>
+
+<!--
+【4 分鐘】
+用 C++ 類比：Django 像是一整套 IDE 加框架，什麼都幫你準備好；Flask 像只給你編譯器和標準函式庫，其他自己挑；FastAPI 則是專門為「寫 API」設計的工具。
+其他名字聽過就好：FastAPI 底層用的是 Starlette（負責處理 HTTP），資料驗證是 Pydantic；Litestar 是另一個和 FastAPI 同類型的框架。
+常被引用的使用者：Django 有 Instagram；Flask 有早期的 Pinterest；FastAPI 官網列出 Microsoft、Uber、Netflix 的部分服務。大公司通常同時用很多種技術，不代表全公司只用一種。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">⚔️</div><div><h2>同一支 API，Flask vs FastAPI</h2><div class="pt-sub">程式看起來差不多，差別在「資料錯了會怎樣」</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid grid-cols-2 gap-5" style="margin-top:4px;align-items:start;">
+<div class="code-window sm">
+<div class="cw-bar"><div class="cw-title">Flask</div></div>
+
+```python
+from flask import Flask, request
+app = Flask(__name__)
+
+@app.post("/events")
+def create_event():
+    data = request.get_json()
+    return {"name": data["name"],
+            "capacity": data["capacity"]}, 201
+```
+
+</div>
+<div class="code-window sm">
+<div class="cw-bar"><div class="cw-title">FastAPI</div></div>
+
+```python
+from fastapi import FastAPI
+from pydantic import BaseModel
+app = FastAPI()
+
+class EventIn(BaseModel):
+    name: str
+    capacity: int
+
+@app.post("/events", status_code=201)
+def create_event(data: EventIn):
+    return data
+```
+
+</div>
+</div>
+
+<table class="cmp mini" style="margin-top:8px;">
+  <thead><tr><th>送出的資料</th><th>Flask</th><th>FastAPI</th></tr></thead>
+  <tbody>
+    <tr><td><code>{"name": "A", "capacity": 30}</code></td><td><b>201</b> ✅</td><td><b>201</b> ✅</td></tr>
+    <tr><td><code>{"name": "A", "capacity": "很多"}</code></td><td><b>201</b> 😱 照單全收</td><td><b>422</b> capacity 要是整數</td></tr>
+    <tr><td><code>{"name": "A"}</code>（少了 capacity）</td><td><b>500</b> 😱 KeyError，程式出錯</td><td><b>422</b> capacity 必填</td></tr>
+  </tbody>
+</table>
+
+<!--
+【4 分鐘】
+表格每一列都是實際執行的結果（Flask 3.1、FastAPI 0.168）。
+Flask 不是做不到，而是要自己寫檢查：判斷欄位有沒有、型態對不對、錯了回什麼狀態碼。程式一大，這些檢查很容易漏，漏了就變成 500，這正是專案一裡 KeyError 的問題。
+FastAPI 把檢查交給型態標記：寫上 capacity: int，型態錯就自動回 422，還會說是哪個欄位錯。這和 C/C++ 編譯器幫你檢查型態是同一個精神。
+Django 的寫法：urls.py 設定網址，views.py 寫函式回傳 JsonResponse，要做驗證通常再加 Django REST Framework 的 Serializer。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">🏆</div><div><h2>為什麼越來越多人選 FastAPI？</h2><div class="pt-sub">但「適合」比「流行」重要</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid grid-cols-2 gap-5" style="margin-top:6px;align-items:start;">
+<div>
+  <div class="mini-label">選 FastAPI 的理由</div>
+  <ul class="check-list">
+    <li><span class="ck">1</span><span><b>型態就是驗證</b>：寫上型態，錯誤資料自動擋下</span></li>
+    <li><span class="ck">2</span><span><b>文件自動產生</b>：Swagger UI 和程式永遠同步</span></li>
+    <li><span class="ck">3</span><span><b>效能好</b>：ASGI 加上 <code>async</code>，等待時可以處理別的請求</span></li>
+    <li><span class="ck">4</span><span><b>剛好符合現在的架構</b>：前端用 Vue／React，後端只負責 API</span></li>
+  </ul>
+</div>
+<div>
+  <div class="mini-label">什麼時候 Django／Flask 更好</div>
+  <ul class="check-list">
+    <li><span class="ck">1</span><span>需要<b>後台管理介面</b>、會員系統一次到位 → Django</span></li>
+    <li><span class="ck">2</span><span>公司<b>既有系統</b>就是 Django／Flask，改寫的成本太高</span></li>
+    <li><span class="ck">3</span><span>網頁直接由後端產生（不分前後端） → Django、Flask 都很成熟</span></li>
+  </ul>
+</div>
+</div>
+
+<div class="tip-box" style="margin-top:10px;"><div class="tip-icon">🎯</div><div>我們做的正是<b>前後端分離</b>：S8 用 Vue 做前端，後端只提供 API。觀念學會了，換框架只是換寫法。</div></div>
+
+<!--
+【4 分鐘】
+業界會用 Stack Overflow 的開發者調查、GitHub 星星數等來看框架熱門程度。FastAPI 近幾年成長很快，但 Django 和 Flask 的使用者仍然非常多，三個都會繼續存在。
+另外兩個優點：有了型態，編輯器的自動完成和錯誤提示更準；Django 已有約 20 年的套件與資料，遇到問題幾乎都查得到解法。
+重點不是背哪個最紅，而是知道每個工具適合解決什麼問題。面試或工作時被問到「為什麼選這個框架」，要能說出理由。
 -->
 
 ---
@@ -500,6 +611,57 @@ pip freeze > requirements.txt
 "fastapi[standard]" 的中括號代表「連同常用的附加套件一起安裝」，包含開發用的伺服器。引號要加，有些終端機會把中括號當成特殊符號。
 啟用成功後，終端機前面會出現 (.venv)。
 請大家實際操作，助教巡堂協助。今天的程式需要 Python 3.10 以上，因為會用到 str | None 的寫法。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">🚀</div><div><h2>pip 之外的新選擇：uv</h2><div class="pt-sub">用 Rust 寫成，一個工具包辦 pip、venv、Python 版本管理</div></div></div>
+<div class="title-underline"></div>
+
+<table class="cmp mini" style="margin-top:4px;">
+  <thead><tr><th>要做的事</th><th>今天的做法（pip ＋ venv）</th><th>uv 的做法</th></tr></thead>
+  <tbody>
+    <tr><td>建立專案</td><td>建資料夾，<code>python -m venv .venv</code></td><td><code>uv init event-api</code></td></tr>
+    <tr><td>啟用虛擬環境</td><td><code>.venv\Scripts\activate</code></td><td>不用，<code>uv run</code> 會自動使用</td></tr>
+    <tr><td>安裝套件</td><td><code>pip install "fastapi[standard]"</code></td><td><code>uv add "fastapi[standard]"</code></td></tr>
+    <tr><td>記錄套件清單</td><td><code>pip freeze &gt; requirements.txt</code></td><td>自動寫入 <code>pyproject.toml</code> 與 <code>uv.lock</code></td></tr>
+    <tr><td>照清單安裝</td><td><code>pip install -r requirements.txt</code></td><td><code>uv sync</code></td></tr>
+    <tr><td>執行程式</td><td><code>fastapi dev main.py</code></td><td><code>uv run fastapi dev main.py</code></td></tr>
+    <tr><td>安裝 Python</td><td>到官網下載安裝程式</td><td><code>uv python install 3.13</code></td></tr>
+  </tbody>
+</table>
+
+<div class="grid grid-cols-2 gap-5" style="margin-top:10px;">
+  <div class="tip-box"><div class="tip-icon">⚡</div><div><b>快</b>：官方宣稱比 pip 快 10～100 倍。安裝過的套件會快取，第二次幾乎瞬間完成。</div></div>
+  <div class="tip-box"><div class="tip-icon">🔒</div><div><b>uv.lock</b>：記錄每個套件（包含套件的套件）的確切版本，組員安裝的版本會一模一樣。</div></div>
+</div>
+
+<!--
+【4 分鐘】
+uv 是 Astral 公司開發的，他們也做了 Python 的程式碼檢查工具 Ruff。uv 用 Rust 撰寫，所以速度很快。
+我實際試過 uv 0.14：uv init、uv add "fastapi[standard]"、uv run 都能正常運作，uv add 會自動建立 .venv 和 uv.lock。
+uv 也有相容模式 uv pip install，指令和 pip 一樣，只是換成 uv 來執行。
+pyproject.toml 是 Python 官方規範的專案設定檔，類似前端的 package.json，S8 會看到。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">🧱</div><div><h2>那為什麼這門課用 pip？</h2><div class="pt-sub">先學會地基，再用工具省時間</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid grid-cols-4 gap-3" style="margin-top:6px;">
+  <div class="card"><div class="card-icon tint-indigo">📦</div><h3>pip 是內建的</h3><p>安裝 Python 就有 pip 和 venv，任何電腦、伺服器都能直接用，不用另外安裝。</p></div>
+  <div class="card"><div class="card-icon tint-cyan">📚</div><h3>到處都用 pip</h3><p>官方文件、教學文章、錯誤訊息、S10 的 Dockerfile，幾乎都用 pip 的寫法。</p></div>
+  <div class="card"><div class="card-icon tint-green">🧠</div><h3>觀念完全一樣</h3><p>uv 做的事還是「建立 venv、安裝套件、記錄清單」。懂了 pip，才知道 uv 替你做了什麼。</p></div>
+  <div class="card"><div class="card-icon tint-amber">🔍</div><h3>出問題時看得懂</h3><p>工具自動做完一切很方便，但壞掉時，只有懂底層的人知道從哪裡查起。</p></div>
+</div>
+
+<div class="tip-box" style="margin-top:12px;"><div class="tip-icon">🎓</div><div>就像先學 C 的指標和記憶體，再用 C++ 的 <code>vector</code> 和智慧指標：<b>先懂原理，再用好工具</b>。課程結束後，很推薦自己試試 uv。</div></div>
+
+<!--
+【3 分鐘】
+這呼應 S3 以來的主軸：不只會用工具，還要知道工具在做什麼。
+許多新專案已經改用 uv，學生之後在 GitHub 上看到 pyproject.toml 和 uv.lock 不要慌，對照上一頁的表格就知道怎麼安裝和執行。
 -->
 
 ---
@@ -1054,7 +1216,7 @@ class: section-slide
 <div style="position:relative;z-index:2;">
   <div class="sec-num">09</div>
   <h2>狀態碼與錯誤處理</h2>
-  <div class="sec-sub">200 · 201 · 204 · 404 · 422 · PUT 與 DELETE</div>
+  <div class="sec-sub">200 · 201 · 204 · 404 · 422 · PUT 與 DELETE · Health Check</div>
 </div>
 
 <!--
@@ -1206,6 +1368,141 @@ def delete_event(event_id: int):
 【2 分鐘】
 答案：1. 200，因為沒有指定。2. 前端只能比對文字，訊息一改就壞。3. 這段剛好在刪除後立刻 return，所以沒出錯；但如果拿掉 return 繼續走訪，邊走訪邊刪除會跳過元素，和 C++ 在迴圈裡 erase vector 的問題一樣。
 這是規格書要寫清楚「錯誤時回傳什麼」的原因。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">💓</div><div><h2>Health Check：API 的心跳</h2><div class="pt-sub">一支專門回答「你還活著嗎？」的 API，設計 API 時就該加上</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid grid-cols-3 gap-4" style="margin-top:6px;">
+  <div class="card"><div class="card-icon tint-indigo">🩺</div><h3>監控程式</h3><p>定期呼叫，沒回應就通知工程師。</p></div>
+  <div class="card"><div class="card-icon tint-cyan">⚖️</div><h3>負載平衡器</h3><p>服務開好幾台時，自動避開不健康的那台。</p></div>
+  <div class="card"><div class="card-icon tint-green">🐳</div><h3>Docker／Kubernetes</h3><p>容器不健康就自動重啟（S10 會用到 Docker）。</p></div>
+  <div class="card"><div class="card-icon tint-amber">🚀</div><h3>部署之後</h3><p>新版上線先打 <code>/health</code>，確認啟動成功。</p></div>
+  <div class="card"><div class="card-icon tint-rose">🐞</div><h3>自己除錯</h3><p><code>/health</code> 正常，就先查自己的程式，不是伺服器掛了。</p></div>
+  <div class="card"><div class="card-icon tint-slate">🔌</div><h3>確認網路通不通</h3><p>防火牆、Port 設好了沒，打一支最簡單的 API 最快。</p></div>
+</div>
+
+<!--
+【3 分鐘】
+類比：醫院的生命徵象監測器。病人不用開口，機器每隔幾秒量一次心跳，異常就響警報。
+程式在你電腦上跑時，你自己就看得到；上線後放在別人的機房，你看不到它，只能靠 Health Check 來知道它的狀態。
+所以業界的習慣是：開新的 API 專案，第一支就寫 /health。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">🏷️</div><div><h2>常見的健康檢查路徑</h2><div class="pt-sub">名稱沒有強制標準，但這幾個大家一看就懂</div></div></div>
+<div class="title-underline"></div>
+
+<table class="cmp" style="margin-top:6px;">
+  <thead><tr><th style="width:150px;">路徑</th><th>慣用意思</th><th>常見回應</th></tr></thead>
+  <tbody>
+    <tr><td><code>/health</code></td><td>最通用：服務是否正常</td><td><code>{"status": "ok"}</code></td></tr>
+    <tr><td><code>/healthz</code></td><td>Google 與 Kubernetes 的習慣，多一個 z 避免和一般網址撞名</td><td><code>ok</code></td></tr>
+    <tr><td><code>/ping</code></td><td>最陽春：只證明程式活著</td><td><code>pong</code></td></tr>
+    <tr><td><code>/heartbeat</code></td><td>心跳：給監控系統定期呼叫</td><td><code>{"status": "ok"}</code></td></tr>
+    <tr><td><code>/live</code>、<code>/livez</code></td><td><b>存活</b>：程式有沒有卡死，失敗就重新啟動</td><td>200 或 503</td></tr>
+    <tr><td><code>/ready</code>、<code>/readyz</code></td><td><b>就緒</b>：能不能接客（資料庫連上了沒）</td><td>200 或 503</td></tr>
+    <tr><td><code>/status</code></td><td>常帶更多資訊（版本、相依服務），通常要登入才能看</td><td>詳細 JSON</td></tr>
+  </tbody>
+</table>
+
+<div class="tip-box" style="margin-top:12px;"><div class="tip-icon">📌</div><div>一個團隊選一種，<b>寫進 API 規格書</b>，所有服務都用同一個名字，監控設定才好統一。</div></div>
+
+<!--
+【3 分鐘】
+z 結尾的說法來自 Google 內部的慣例，Kubernetes 沿用下來，Kubernetes 本身的 API Server 就提供 /livez 和 /readyz。
+Spring Boot（Java）用 /actuator/health，ASP.NET Core 常用 /health，所以各語言的名字大同小異。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">🛠️</div><div><h2>實作：加上 <code>GET /health</code></h2><div class="pt-sub">三行程式，卻是上線後最常被呼叫的 API</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid gap-5" style="margin-top:6px;align-items:start;grid-template-columns:1.2fr 1fr;">
+<div>
+<div class="code-window">
+<div class="cw-bar"><div class="cw-title">main.py</div></div>
+
+```python
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+```
+
+</div>
+<div class="code-window" style="margin-top:10px;">
+<div class="cw-bar"><div class="cw-title">GET /health</div></div>
+<pre class="out"><span class="dim">HTTP/1.1 200 OK
+content-type: application/json</span>
+<span class="ok">{"status":"ok"}</span></pre>
+</div>
+</div>
+<div>
+  <div class="mini-label">設計原則</div>
+  <ul class="check-list">
+    <li><span class="ck">1</span><span><b>快</b>：不做複雜運算，毫秒內回應</span></li>
+    <li><span class="ck">2</span><span><b>不用登入</b>：監控程式沒有帳號</span></li>
+    <li><span class="ck">3</span><span><b>不洩漏資訊</b>：不放版本號、資料庫位址、金鑰</span></li>
+    <li><span class="ck">4</span><span><b>用狀態碼說話</b>：正常 200，異常 503</span></li>
+    <li><span class="ck">5</span><span><b>不改資料</b>：只能是 GET</span></li>
+  </ul>
+</div>
+</div>
+
+<!--
+【3 分鐘】
+回應是實際執行的結果。
+版本號為什麼不能公開？攻擊者知道你用哪個版本，就能直接查那個版本有哪些已知漏洞（S7 會再談資訊安全）。
+加好之後打開 Swagger UI，會看到多了一支 /health，請大家測試一次。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">🔬</div><div><h2>淺層檢查 vs 深層檢查</h2><div class="pt-sub">「程式還活著」和「可以正常服務」是兩件事</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid gap-5" style="margin-top:4px;align-items:start;grid-template-columns:1.25fr 1fr;">
+<div class="code-window sm">
+<div class="cw-bar"><div class="cw-title">main.py（S6 加上資料庫後）</div></div>
+
+```python
+from fastapi import Response
+
+@app.get("/ready")
+def ready(response: Response):
+    try:
+        check_database()    # 例如查詢 SELECT 1
+    except Exception:
+        response.status_code = 503
+        return {"status": "unavailable"}
+    return {"status": "ok"}
+```
+
+</div>
+<div>
+<table class="cmp mini">
+  <thead><tr><th>情況</th><th>/health</th><th>/ready</th></tr></thead>
+  <tbody>
+    <tr><td>一切正常</td><td><b>200</b></td><td><b>200</b></td></tr>
+    <tr><td>資料庫連不上</td><td><b>200</b></td><td><b>503</b></td></tr>
+    <tr><td>程式卡死</td><td>沒有回應</td><td>沒有回應</td></tr>
+  </tbody>
+</table>
+<div class="tip-box" style="margin-top:10px;"><div class="tip-icon">🚦</div><div><b>503 Service Unavailable</b>：暫時無法服務，等一下再來。和 500「程式出錯」不同。</div></div>
+</div>
+</div>
+
+<div class="tip-box" style="margin-top:10px;"><div class="tip-icon">⚠️</div><div>深層檢查不要太重：監控每幾秒呼叫一次，如果每次都跑大量查詢，<b>健康檢查反而會把伺服器拖垮</b>。</div></div>
+
+<!--
+【3 分鐘】
+今天資料還存在 list 裡，所以只需要 /health。S6 加上資料庫後，可以再加一支 /ready 檢查資料庫。
+表格是我實際執行的結果：用一個假的 check_database 模擬資料庫連不上，/health 仍是 200，/ready 回 503。
+Kubernetes 的用法：liveness 失敗就重啟容器；readiness 失敗就暫時不送流量過來，但不重啟。資料庫暫時斷線時重啟後端也沒用，所以兩者要分開。
 -->
 
 ---

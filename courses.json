@@ -18,6 +18,13 @@
       "enabled": true
     },
     {
+      "id": "s2plus",
+      "label": "S2+",
+      "title": "補充課程：從靜態 HTML 到 Bootstrap 5",
+      "date": "",
+      "enabled": true
+    },
+    {
       "id": "s3",
       "title": "Python 程式設計基礎與 AI 協作",
       "date": "",
@@ -56,6 +63,13 @@
     {
       "id": "s7",
       "title": "資訊安全與網路科普",
+      "date": "",
+      "enabled": true
+    },
+    {
+      "id": "s7plus",
+      "label": "S7+",
+      "title": "補充課程：FastAPI + Jinja2 打造完整網頁",
       "date": "",
       "enabled": true
     },

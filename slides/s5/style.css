@@ -2,3 +2,24 @@
 @import '../s3/style.css';
 
 .code-window pre.out .ok { color: #86efac; }
+
+/* Postman 示意畫面 */
+.pm { border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; background: #fff; font-size: 13px; color: #1e293b; }
+.pm-top { display: flex; justify-content: space-between; padding: 6px 12px; background: #f1f5f9; border-bottom: 1px solid #e2e8f0; color: #475569; }
+.pm-env { background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0 8px; }
+.pm-req { display: flex; gap: 8px; padding: 10px 12px; align-items: center; }
+.pm-method { font-weight: 700; padding: 3px 10px; border: 1px solid #cbd5e1; border-radius: 6px; }
+.pm-method.post { color: #b45309; }
+.pm-method.get { color: #15803d; }
+.pm-url { flex: 1; font-family: ui-monospace, Consolas, monospace; padding: 3px 10px; border: 1px solid #cbd5e1; border-radius: 6px; }
+.pm-url .var { color: #ea580c; font-weight: 600; }
+.pm-send { background: #ff6c37; color: #fff; font-weight: 700; padding: 3px 14px; border-radius: 6px; }
+.pm-tabs { display: flex; gap: 16px; padding: 0 12px; border-bottom: 1px solid #e2e8f0; color: #64748b; }
+.pm-tabs span { padding: 5px 0; }
+.pm-tabs .on { color: #0f172a; font-weight: 700; border-bottom: 2px solid #ff6c37; }
+.pm-kv { display: grid; grid-template-columns: 1fr 1fr; padding: 6px 12px; gap: 4px 16px; font-family: ui-monospace, Consolas, monospace; }
+.pm-kv .k { color: #475569; }
+.pm-resp { display: flex; justify-content: space-between; padding: 6px 12px; background: #f8fafc; border-top: 1px solid #e2e8f0; color: #64748b; }
+.pm-resp .st { color: #15803d; font-weight: 700; }
+.pm pre.pm-json { margin: 0; padding: 8px 12px; background: #fff; color: #0f172a; font-size: 12.5px; }
+.pm-n { display: inline-flex; width: 20px; height: 20px; border-radius: 50%; background: #ff6c37; color: #fff; font-size: 12px; font-weight: 700; align-items: center; justify-content: center; margin-left: 4px; }

@@ -69,10 +69,10 @@ class: cover-slide
 
 ---
 
-<div class="page-title"><div class="pt-icon">🗺️</div><div><h2>課程地圖</h2><div class="pt-sub">三小時的學習路線</div></div></div>
+<div class="page-title"><div class="pt-icon">🗺️</div><div><h2>課程地圖</h2><div class="pt-sub">今天的學習路線</div></div></div>
 <div class="title-underline"></div>
 
-<table class="cmp" style="margin-top:12px;">
+<table class="cmp dense" style="margin-top:4px;">
   <thead><tr><th>單元</th><th>會學到</th><th>時間</th></tr></thead>
   <tbody>
     <tr><td><b>開場</b></td><td>目標與課程地圖</td><td>10 分鐘</td></tr>
@@ -82,13 +82,15 @@ class: cover-slide
     <tr class="rest"><td>休息</td><td></td><td>10 分鐘</td></tr>
     <tr><td><b>3　後端與資料庫</b></td><td>API、JSON、SQL、登入、資訊安全</td><td>40 分鐘</td></tr>
     <tr><td><b>4　開發與上線</b></td><td>終端機、Python、Node.js、Git、部署</td><td>20 分鐘</td></tr>
-    <tr><td><b>小實作與回顧</b></td><td>用瀏覽器觀察一個真實網站</td><td>15 分鐘</td></tr>
+    <tr><td><b>小實作</b></td><td>用瀏覽器觀察一個真實網站</td><td>10 分鐘</td></tr>
+    <tr><td><b>5　SSH 金鑰</b></td><td>公鑰與私鑰、Ed25519 與 RSA、ssh-keygen</td><td>20 分鐘</td></tr>
+    <tr><td><b>回顧</b></td><td>重點整理與提問</td><td>5 分鐘</td></tr>
   </tbody>
 </table>
 
 <!--
 【4 分鐘】
-說明休息時間與提問方式。總長 180 分鐘，已包含兩次休息。
+說明休息時間與提問方式。課程包含兩次休息。
 -->
 
 ---
@@ -1255,6 +1257,197 @@ PowerShell 的輸出格式會和畫面略有不同。
 -->
 
 ---
+layout: section
+class: section-slide
+---
+
+<div style="position:relative;z-index:2;">
+  <div class="sec-num">05</div>
+  <h2>建立自己的 SSH 金鑰</h2>
+  <div class="sec-sub">金鑰對 · Ed25519 與 RSA · ssh-keygen · 未來的用途</div>
+</div>
+
+<!--
+【1 分鐘】
+最後一個單元：做一把屬於自己的數位鑰匙。之後推送程式到 GitHub、連線到 S10 的 Ubuntu 伺服器都會用到它。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">🔑</div><div><h2>SSH 金鑰：一把鎖、一把鑰匙</h2><div class="pt-sub">不用每次輸入密碼，也能證明「我就是我」</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid grid-cols-2 gap-5" style="margin-top:10px;">
+  <div class="card"><h3>🔓 公鑰 Public Key ＝ 鎖</h3><p>可以複製很多份，<b>放心交給</b> GitHub、伺服器。別人拿到鎖，也做不出鑰匙。</p><p style="margin-top:6px;">檔名：<code>id_ed25519.pub</code></p></div>
+  <div class="card"><h3>🗝️ 私鑰 Private Key ＝ 鑰匙</h3><p><b>只留在你的電腦裡</b>，永遠不交給任何人、不上傳、不貼給 AI。</p><p style="margin-top:6px;">檔名：<code>id_ed25519</code>（沒有副檔名）</p></div>
+</div>
+
+<div class="flow" style="margin-top:18px;">
+  <div class="step"><span class="s-icon">🖥️</span><div class="s-label">伺服器出題</div><div class="s-desc">「證明你有鑰匙」</div></div>
+  <div class="arrow">→</div>
+  <div class="step"><span class="s-icon">✍️</span><div class="s-label">用私鑰簽名</div><div class="s-desc">在你的電腦上完成</div></div>
+  <div class="arrow">→</div>
+  <div class="step"><span class="s-icon">🔍</span><div class="s-label">用公鑰驗證</div><div class="s-desc">對得上就放行</div></div>
+</div>
+
+<div class="tip-box" style="margin-top:16px;">
+  <div class="tip-icon">💡</div>
+  <div>整個過程<b>私鑰從來沒有離開你的電腦</b>，網路上傳的只有「簽名」。就算被偷聽，也拿不到鑰匙。</div>
+</div>
+
+<!--
+【4 分鐘】
+這種「公開一把、私藏一把」的做法叫做非對稱加密，S7 會再仔細說明原理，今天只要記住：鎖可以公開，鑰匙只能自己留著。
+和密碼比較：密碼每次都要送到對方那裡比對；金鑰登入時，私鑰本身不會被送出去。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">⚖️</div><div><h2>Ed25519 與 RSA</h2><div class="pt-sub">兩種最常見的金鑰，做的事情一樣，作法不同</div></div></div>
+<div class="title-underline"></div>
+
+<table class="cmp" style="margin-top:8px;">
+  <thead><tr><th></th><th>🆕 Ed25519</th><th>🏛️ RSA</th></tr></thead>
+  <tbody>
+    <tr><td><b>數學基礎</b></td><td>橢圓曲線（2011 年發表）</td><td>大質數分解（1977 年發表）</td></tr>
+    <tr><td><b>金鑰長度</b></td><td>固定 256 位元</td><td>建議 3072 或 4096 位元</td></tr>
+    <tr><td><b>公鑰字串</b></td><td>約 100 個字元</td><td>4096 位元約 740 個字元</td></tr>
+    <tr><td><b>速度</b></td><td>產生、簽名都很快</td><td>金鑰越長越慢</td></tr>
+    <tr><td><b>相容性</b></td><td>現代系統都支援</td><td>非常老的系統也支援</td></tr>
+    <tr><td><b>建議</b></td><td>✅ 新建金鑰首選</td><td>連不上舊設備時再用</td></tr>
+  </tbody>
+</table>
+
+<div class="tip-box" style="margin-top:14px;">
+  <div class="tip-icon">🤝</div>
+  <div><b>共通點：</b>兩者都是<b>非對稱</b>的金鑰對，一把公開、一把私藏；都用來<b>證明身分（簽名）</b>；私鑰都絕對不能外流。</div>
+</div>
+
+<!--
+【4 分鐘】
+長度的數字不用背：Ed25519 的 256 位元，安全強度大約等於 RSA 3072 位元，所以它又短又安全。
+公鑰字串長度是用 ssh-keygen 實際產生後量的：Ed25519 約 100 字元，RSA 4096 約 740 字元。
+OpenSSH 9.5 起，ssh-keygen 不加參數時預設就是產生 Ed25519；GitHub 文件也建議使用 Ed25519。
+看到 DSA 或 1024 位元的 RSA 是過時又不安全的，不要使用。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">🛠️</div><div><h2>動手做：產生你的 Ed25519 金鑰</h2><div class="pt-sub">Windows 打開 PowerShell，macOS 打開「終端機」，指令都一樣</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid gap-5" style="grid-template-columns:1.25fr 1fr;margin-top:8px;align-items:start;">
+  <div class="code-window">
+    <div class="cw-bar"><div class="cw-title">終端機</div></div>
+<pre style="font-size:13px;">$ ssh-keygen -t ed25519 -C "你的暱稱或信箱"
+Generating public/private ed25519 key pair.
+Enter file in which to save the key
+  (C:\Users\student/.ssh/id_ed25519):    ← 直接 Enter
+Enter passphrase (empty for no passphrase):
+Enter same passphrase again:
+Your identification has been saved in …/id_ed25519
+Your public key has been saved in …/id_ed25519.pub
+The key fingerprint is:
+SHA256:E3RVpg/wimZ/FDVC…6PY1Mo 你的暱稱或信箱</pre>
+  </div>
+  <table class="cmp">
+    <thead><tr><th>參數</th><th>意思</th></tr></thead>
+    <tbody>
+      <tr><td style="white-space:nowrap;"><code>-t ed25519</code></td><td>金鑰種類（type）</td></tr>
+      <tr><td style="white-space:nowrap;"><code>-C "…"</code></td><td>註解，方便辨認是哪台電腦的金鑰</td></tr>
+      <tr><td>存放位置</td><td>直接 Enter，用預設的 <code>.ssh</code> 資料夾</td></tr>
+      <tr><td>passphrase</td><td>保護私鑰的密碼，輸入時<b>畫面不會顯示</b></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="tip-box" style="margin-top:14px;">
+  <div class="tip-icon">⚠️</div>
+  <div>如果出現 <code>Overwrite (y/n)?</code>，代表<b>已經有金鑰了</b>，請輸入 <b>n</b>。覆蓋掉會讓原本設定好的 GitHub、伺服器全部連不上。</div>
+</div>
+
+<!--
+【6 分鐘】
+畫面上的輸出是講師實際執行 ssh-keygen 的結果，使用者名稱改成 student，指紋中間省略。macOS 的預設路徑會顯示 /Users/你的名字/.ssh/id_ed25519。
+passphrase 建議設定：電腦被借走或私鑰檔被複製時，對方沒有 passphrase 仍然用不了。輸入時畫面完全不會動，是正常的。
+-C 後面的註解會出現在公鑰最後面，而公鑰會交給別人，所以未成年學員請用暱稱，不要填個人信箱。
+Windows 10 以後已內建 OpenSSH；如果顯示找不到 ssh-keygen，到「設定、系統、選用功能」安裝 OpenSSH 用戶端。
+跑完後還有一段由符號組成的 randomart 圖，只是方便人眼比對，不用理會。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">📄</div><div><h2>看看產生了什麼</h2><div class="pt-sub">兩個檔案，一個可以給別人，一個絕對不行</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid grid-cols-2 gap-5" style="margin-top:8px;align-items:start;">
+  <div>
+    <table class="cmp">
+      <thead><tr><th>系統</th><th>存放位置</th></tr></thead>
+      <tbody>
+        <tr><td><b>Windows</b></td><td><code>C:\Users\你的名字\.ssh\</code></td></tr>
+        <tr><td><b>macOS</b></td><td><code>/Users/你的名字/.ssh/</code></td></tr>
+      </tbody>
+    </table>
+    <div class="code-window" style="margin-top:14px;">
+      <div class="cw-bar"><div class="cw-title">顯示公鑰</div></div>
+<pre style="font-size:13px;"># macOS
+cat ~/.ssh/id_ed25519.pub
+&nbsp;
+# Windows PowerShell
+Get-Content $HOME\.ssh\id_ed25519.pub</pre>
+    </div>
+  </div>
+  <div>
+    <div class="code-window">
+      <div class="cw-bar"><div class="cw-title">id_ed25519.pub（公鑰，可以給）</div></div>
+<pre style="font-size:12px;white-space:pre-wrap;word-break:break-all;">ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL64FLg0DSAYIrc2elUjPUmutFDcErDFIeV7sN3G08DD 你的暱稱或信箱</pre>
+    </div>
+    <div class="code-window" style="margin-top:12px;">
+      <div class="cw-bar"><div class="cw-title">id_ed25519（私鑰，絕對不給）</div></div>
+<pre style="font-size:12px;">-----BEGIN OPENSSH PRIVATE KEY-----
+🙈 內容不展示
+&#45;----END OPENSSH PRIVATE KEY-----</pre>
+    </div>
+  </div>
+</div>
+
+<ul class="check-list" style="margin-top:14px;">
+  <li><span class="ck">!</span><span>要給別人的永遠是 <b><code>.pub</code></b> 結尾的那個；私鑰不上傳 GitHub、不傳 LINE、不貼給 AI。</span></li>
+</ul>
+
+<!--
+【4 分鐘】
+畫面上的公鑰是講師在暫存資料夾產生、用完即刪的示範金鑰，大家的內容都會不一樣。
+.ssh 是隱藏資料夾，在檔案總管或 Finder 預設看不到，用指令查看最直接。
+私鑰外流的補救：馬上到 GitHub 或伺服器刪掉對應的公鑰，再重新產生一組。
+提醒：換新電腦時，可以為新電腦另外產生一組金鑰，不需要複製舊私鑰。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">🧭</div><div><h2>這把鑰匙之後會用在哪裡？</h2><div class="pt-sub">今天先產生好，之後的課程會一一用到</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid grid-cols-2 gap-5" style="margin-top:10px;">
+  <div class="card"><h3>🐙 GitHub 推送程式（S2）</h3><p>把公鑰貼到 GitHub 的 <b>Settings → SSH and GPG keys</b>，之後 <code>git push</code> 不用再登入。</p></div>
+  <div class="card"><h3>🐧 連線 Ubuntu 伺服器（S10）</h3><p>把公鑰放到伺服器上，就能用 <code>ssh</code> 安全登入，比密碼登入安全得多。</p></div>
+  <div class="card"><h3>✍️ 簽署 Git 提交</h3><p>用同一把金鑰替 commit 簽名，GitHub 會顯示 <b>Verified</b>，證明真的是你提交的。</p></div>
+  <div class="card"><h3>🚀 自動化部署</h3><p>讓 GitHub Actions 等自動化流程用專屬金鑰登入伺服器，更新網站。</p></div>
+</div>
+
+<div class="tip-box" style="margin-top:16px;">
+  <div class="tip-icon">🔐</div>
+  <div>想知道「為什麼公開鎖、鑰匙卻安全」？S7 資訊安全課會介紹<b>對稱與非對稱加密</b>，到時再回頭看這把金鑰。</div>
+</div>
+
+<!--
+【3 分鐘】
+今天只要產生金鑰、找到公鑰檔就好，貼到 GitHub 和伺服器的步驟會在用到的那堂課示範。
+自動化部署用的金鑰通常會另外產生一組專用的，不要把個人金鑰放進自動化流程。
+-->
+
+---
 
 <div class="page-title"><div class="pt-icon">✅</div><div><h2>重點回顧</h2><div class="pt-sub">今天你已經認識了網站的全貌</div></div></div>
 <div class="title-underline"></div>
@@ -1265,6 +1458,7 @@ PowerShell 的輸出格式會和畫面略有不同。
   <li><span class="ck">3</span><span><b>後端：</b>負責檢查、規則與安全，透過 API 和 JSON 與前端溝通。</span></li>
   <li><span class="ck">4</span><span><b>資料庫：</b>長期保存資料，基本操作是新增、讀取、更新、刪除。</span></li>
   <li><span class="ck">5</span><span><b>開發與上線：</b>用編輯器寫程式、用 Git 記錄版本，最後部署到伺服器。</span></li>
+  <li><span class="ck">6</span><span><b>SSH 金鑰：</b>公鑰可以給別人、私鑰只留在自己電腦；新金鑰用 Ed25519。</span></li>
 </ul>
 
 <!--

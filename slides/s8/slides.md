@@ -244,6 +244,155 @@ node_modules 通常很大（幾十 MB 起跳），一定要放進 .gitignore；V
 
 ---
 
+<div class="page-title"><div class="pt-icon">🪆</div><div><h2>npm：無限俄羅斯套娃</h2><div class="pt-sub">能拆成套件的，就一定有人做成套件</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid grid-cols-2 gap-5" style="margin-top:6px;align-items:start;">
+<div class="code-window sm">
+<div class="cw-bar"><div class="cw-title">終端機（實際查詢結果）</div></div>
+<pre class="out"><span class="dim">$</span> npm view is-even dependencies
+{ 'is-odd': '^0.1.2' }
+<span class="dim">$</span> npm view is-odd dependencies
+{ 'is-number': '^6.0.0' }</pre>
+</div>
+<table class="cmp mini">
+  <thead><tr><th>套件</th><th>做什麼</th></tr></thead>
+  <tbody>
+    <tr><td><code>is-even</code>、<code>is-odd</code></td><td>判斷偶數、奇數</td></tr>
+    <tr><td><code>left-pad</code></td><td>在字串左邊補空白，整個套件 11 行</td></tr>
+    <tr><td><code>chalk</code>、<code>colors</code></td><td>讓終端機的文字有顏色</td></tr>
+    <tr><td><code>vue</code>、<code>axios</code></td><td>真的很大、很值得裝的套件</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="grid gap-5" style="margin-top:12px;align-items:center;grid-template-columns:1.2fr 1fr;">
+<div class="flow" style="gap:8px;">
+  <div class="step"><span class="s-icon">🪆</span><div class="s-label">is-even</div><div class="s-desc">判斷偶數</div></div>
+  <div class="arrow">→</div>
+  <div class="step"><span class="s-icon">🪆</span><div class="s-label">is-odd</div><div class="s-desc">判斷奇數</div></div>
+  <div class="arrow">→</div>
+  <div class="step"><span class="s-icon">🪆</span><div class="s-label">is-number</div><div class="s-desc">是不是數字</div></div>
+</div>
+<div class="fun-fact"><div class="ff-icon">😂</div><div>「判斷偶數」的套件，裝了「判斷奇數」的套件，它又裝了「判斷是不是數字」的套件。用 C 寫只要 <code>n % 2 == 0</code>。</div></div>
+</div>
+
+<!--
+【4 分鐘】
+左邊兩行是用 npm view 實際查到的相依關係。is-even 的程式其實就是「不是奇數」，所以它直接裝 is-odd。
+npm 社群的習慣是「小而專一」：一個套件只做一件事。好處是重複利用，壞處是套娃越疊越深。
+left-pad 現在已經標示為不建議使用，因為 JavaScript 內建了 padStart。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">🏋️</div><div><h2>專案的程式碼，真的是我寫的嗎？</h2><div class="pt-sub">實測今天的 event-web 專案</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid gap-5" style="margin-top:8px;align-items:start;grid-template-columns:1.1fr 1fr;">
+<div>
+<table class="cmp">
+  <thead><tr><th>資料夾</th><th>大小</th></tr></thead>
+  <tbody>
+    <tr><td><code>src/</code>（我們寫的）</td><td><b>39 KB</b></td></tr>
+    <tr><td><code>node_modules/</code>（npm 裝的）</td><td><b style="color:#dc2626;">87 MB</b>，約 2,200 倍</td></tr>
+  </tbody>
+</table>
+<table class="cmp" style="margin-top:12px;">
+  <tbody>
+    <tr><td><code>package.json</code> 寫了幾個套件</td><td><b>5 個</b></td></tr>
+    <tr><td>實際裝進來幾個套件</td><td><b style="color:#dc2626;">153 個</b></td></tr>
+  </tbody>
+</table>
+<div class="tip-box" style="margin-top:12px;"><div class="tip-icon">📏</div><div>你正在看的這份簡報網站：<code>node_modules</code> <b>504 MB</b>、678 個套件。大型專案超過 1 GB 也很常見，所以它一定要寫進 <code>.gitignore</code>。</div></div>
+</div>
+<div>
+  <div class="card" style="padding:14px 18px;"><h3>工程師之間的玩笑</h3>
+  <ul class="check-list" style="margin-top:6px;">
+    <li><span class="ck">1</span><span>專案真正的入口是 <code>package.json</code></span></li>
+    <li><span class="ck">2</span><span>真正的程式碼不在 <code>src/</code>，在 <code>node_modules/</code></span></li>
+    <li><span class="ck">3</span><span>宇宙中最重的東西：黑洞、中子星、<code>node_modules</code></span></li>
+    <li><span class="ck">4</span><span>前端工程師的一天：<code>npm install</code>、等待、再 <code>npm install</code></span></li>
+  </ul></div>
+</div>
+</div>
+
+<!--
+【4 分鐘】
+數字是在 S8 參考專案和這份簡報的專案實際量的：du 量資料夾大小，npm ls --all 數實際安裝的套件。
+我們只寫了 vue、vue-router、vite、plugin-vue、vue-devtools 五個，其他一百多個都是「套件的套件」。
+可以請學生在自己的專案執行 npm ls --all，看看清單有多長。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">☠️</div><div><h2>一個套件壞掉，大家一起壞</h2><div class="pt-sub">npm 是社群共享的倉庫：任何人都能上傳，你也常常不知道自己裝了什麼</div></div></div>
+<div class="title-underline"></div>
+
+<table class="cmp dense xs" style="margin-top:6px;">
+  <thead><tr><th>年份</th><th>套件</th><th>發生什麼事</th></tr></thead>
+  <tbody>
+    <tr><td>2016</td><td><code>left-pad</code></td><td>作者和公司吵架，下架自己所有套件。只有 11 行的 left-pad 不見了，React、Babel 等數千個專案<b>安裝失敗</b>。npm 破例把它救回來，之後改了下架規則</td></tr>
+    <tr><td>2018</td><td><code>event-stream</code></td><td>攻擊者用社交工程<b>接手維護</b>，偷偷加入惡意依賴 flatmap-stream，目標是偷 Copay 比特幣錢包</td></tr>
+    <tr><td>2021</td><td><code>ua-parser-js</code></td><td>每週下載 600～800 萬次。作者的 npm 帳號被盜，發布三個惡意版本，會裝<b>挖礦程式</b>，Windows 上還會偷密碼</td></tr>
+    <tr><td>2022</td><td><code>colors</code>、<code>faker</code></td><td>作者<b>自己</b>故意弄壞：colors 進入無窮迴圈，不停印出 LIBERTY 和亂碼，用到它的程式全部卡住</td></tr>
+    <tr><td>2025</td><td><code>chalk</code>、<code>debug</code> 等</td><td>維護者被冒充 npm 的<b>釣魚信</b>騙走帳號，十幾個熱門套件被植入偷加密貨幣的程式，每週總下載量約 20 億次</td></tr>
+    <tr><td>2025</td><td>Shai-Hulud 蠕蟲</td><td>偷到 npm Token 後，<b>自動感染</b>受害者的其他套件，一傳十、十傳百。美國 CISA 發布警告，受害套件超過 500 個</td></tr>
+  </tbody>
+</table>
+
+<div class="tip-box" style="margin-top:10px;"><div class="tip-icon">🔗</div><div>這叫<b>供應鏈攻擊</b>：不攻擊你，而是攻擊你相信的套件。你的 153 個套件裡，任何一個出事，你的網站就跟著出事。</div></div>
+
+<!--
+【6 分鐘】
+以上事件都查證過新聞或官方公告，數字以報導為準（例如 2025 年 chalk 事件，各家報導的套件數是 18 到 20 幾個）。
+2025 年那次：攻擊者寄出假冒 npm 官方的信，騙到維護者的帳號和兩步驟驗證碼，幾分鐘內就發布了惡意版本；社群幾個小時內就發現並移除。
+Shai-Hulud 受害的套件包括資安公司 CrowdStrike 的套件，說明連資安公司也會中招。
+和 S7 連結：釣魚、帳號被盜、2FA，都是 S7 講過的資安觀念。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">🩺</div><div><h2>定期健檢：npm audit</h2><div class="pt-sub">檢查已安裝的套件，有沒有已知的漏洞</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid grid-cols-2 gap-5" style="margin-top:6px;align-items:start;">
+<div class="code-window sm xs">
+<div class="cw-bar"><div class="cw-title">實測：故意裝一個舊版的 axios</div></div>
+<pre class="out" style="font-size:12px;"><span class="dim">$</span> npm install axios@1.6.0
+<span class="dim">$</span> npm audit
+# npm audit report
+&nbsp;
+axios  1.0.0 - 1.19.0
+Severity: <span class="err">high</span>
+Server-Side Request Forgery in axios - https://…
+<span class="dim">……共 31 則漏洞公告</span>
+fix available via `npm audit fix`
+&nbsp;
+<span class="err">1 high severity vulnerability</span>
+<span class="dim">$</span> npm audit fix
+<span class="dim">$</span> npm audit
+<span class="ok">found 0 vulnerabilities</span></pre>
+</div>
+<div>
+  <ul class="check-list">
+    <li><span class="ck">1</span><span><b>定期</b> <code>npm audit</code>，再用 <code>npm audit fix</code> 升級。小心 <code>--force</code>：可能升到<b>不相容</b>的大版本</span></li>
+    <li><span class="ck">2</span><span><code>package-lock.json</code> 要上傳 Git；部署用 <code>npm ci</code> 照它安裝（S10）</span></li>
+    <li><span class="ck">3</span><span>安裝前看下載量、維護者、更新時間，還有<b>名字有沒有拼錯</b>（axois）</span></li>
+    <li><span class="ck">4</span><span>能自己寫的不要多裝；GitHub Dependabot 會自動提醒更新</span></li>
+  </ul>
+</div>
+</div>
+
+<!--
+【5 分鐘】
+左邊是在練習專案實際執行的結果（節錄）：axios 1.6.0 有 31 則已知漏洞公告，npm audit fix 把它升級到 1.22.0 之後就沒有了。
+今天的 event-web 專案執行 npm audit 的結果是 found 0 vulnerabilities，可以請學生自己跑一次。
+名字拼錯的假套件叫 typosquatting（打字錯誤搶註），專門等人打錯字。AI 也可能編出不存在的套件名稱，S3 講過這種風險。
+-->
+
+---
+
 <div class="page-title"><div class="pt-icon">⚡</div><div><h2>Vite：又快又方便的開發伺服器</h2><div class="pt-sub">法文「快」的意思，唸作 /vit/，也是尤雨溪開發的</div></div></div>
 <div class="title-underline"></div>
 
@@ -462,6 +611,88 @@ mount 的意思是「掛上去」：把 Vue 的畫面掛到 id 是 app 的那個
 -->
 
 ---
+
+<div class="page-title"><div class="pt-icon">🔤</div><div><h2>main.js 還是 main.ts？</h2><div class="pt-sub">網路教學、AI 給的程式常常是 TypeScript，先分清楚</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid gap-5" style="margin-top:8px;align-items:start;grid-template-columns:1.3fr 1fr;">
+<table class="cmp mini">
+  <thead><tr><th>建立專案時 TypeScript</th><th>不勾（我們的課程）</th><th>勾選</th></tr></thead>
+  <tbody>
+    <tr><td>程式進入點</td><td><code>src/main.js</code></td><td><code>src/main.ts</code></td></tr>
+    <tr><td>Router</td><td><code>src/router/index.js</code></td><td><code>src/router/index.ts</code></td></tr>
+    <tr><td>Vite 設定</td><td><code>vite.config.js</code></td><td><code>vite.config.ts</code></td></tr>
+    <tr><td>多出來的檔案</td><td><code>jsconfig.json</code></td><td><code>tsconfig.json</code> 等 3 個、<code>env.d.ts</code></td></tr>
+    <tr><td>.vue 檔的 script</td><td><code>&lt;script setup&gt;</code></td><td><code>&lt;script setup lang="ts"&gt;</code></td></tr>
+  </tbody>
+</table>
+<div>
+  <div class="tip-box"><div class="tip-icon">🔬</div><div>實測：兩種專案的 <code>main.js</code> 和 <code>main.ts</code> 內容<b>一模一樣</b>，只差在副檔名。我們的課程全部用 <b>JavaScript</b>。</div></div>
+  <div class="tip-box" style="margin-top:10px;"><div class="tip-icon">🕵️</div><div>看到 <code>: number</code>、<code>interface</code>、<code>lang="ts"</code>，就是 TypeScript。<b>不要</b>直接貼進 .js 檔，會出現語法錯誤。</div></div>
+</div>
+</div>
+
+<!--
+【4 分鐘】
+左邊的表格是用 npm create vue 分別建立「不勾 TypeScript」和「勾 TypeScript」兩個專案，實際比對檔案得到的。
+學生最常見的混淆：照著網路教學做，教學的專案有勾 TypeScript，所以檔名是 main.ts；自己的專案沒勾，找不到 main.ts。兩者功能一樣，照自己專案的檔名改就好。
+問 AI 的時候，記得說「我的專案用 JavaScript，不用 TypeScript」，AI 才不會給 TS 的寫法。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">🛡️</div><div><h2>TypeScript：加上型別的 JavaScript</h2><div class="pt-sub">就像 C/C++ 宣告變數要寫 int：錯誤在執行前就被抓出來</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid grid-cols-2 gap-4" style="margin-top:6px;align-items:start;">
+<div class="code-window sm xs">
+<div class="cw-bar"><div class="cw-title">JavaScript（demo.js）</div></div>
+
+```js
+function findEvent(id) {
+  return events.find((e) => e.id === id)
+}
+
+const routeId = '1' // route.params.id 是字串
+console.log(findEvent(routeId))
+```
+
+<pre class="out" style="margin:0;padding:8px 16px;border-top:1px solid #334155;font-size:12px;"><span class="dim">執行後：</span><span class="err">undefined</span>
+<span class="dim">找不到資料，但也不報錯，要自己慢慢找原因</span></pre>
+</div>
+<div class="code-window sm xs">
+<div class="cw-bar"><div class="cw-title">TypeScript（demo.ts）</div></div>
+
+```ts
+function findEvent(id: number): Activity | undefined {
+  return events.find((e) => e.id === id)
+}
+
+const routeId = '1' // route.params.id 是字串
+console.log(findEvent(routeId))
+```
+
+<pre class="out" style="margin:0;padding:8px 16px;border-top:1px solid #334155;font-size:12px;"><span class="dim">還沒執行，檢查就失敗：</span>
+<span class="err">error TS2345: Argument of type 'string' is not
+assignable to parameter of type 'number'.</span></pre>
+</div>
+</div>
+
+<div class="grid grid-cols-3 gap-3" style="margin-top:10px;">
+  <div class="card" style="padding:10px 14px;"><h3>🌐 瀏覽器看不懂 TS</h3><p>Vite 會先把型別拿掉、轉成 JS，再交給瀏覽器</p></div>
+  <div class="card" style="padding:10px 14px;"><h3>🧠 像 C/C++</h3><p><code>int age = "17";</code> 編譯就失敗；TS 也在執行前檢查</p></div>
+  <div class="card" style="padding:10px 14px;"><h3>🏢 業界很常用</h3><p>專案越大越有用。先學好 JS，之後學 TS 很快</p></div>
+</div>
+
+<!--
+【5 分鐘】
+兩段程式都實際跑過：JavaScript 版本印出 undefined；TypeScript 版本用 tsc 檢查，得到右邊的錯誤訊息（Activity 是另外用 interface 定義的活動型別，投影片上省略）。
+這個 bug 就是第 10 單元會提醒的：route.params.id 是字串，要用 Number 轉成數字。JavaScript 要等到執行時才發現，TypeScript 寫完就畫紅線。
+用 C/C++ 類比：C 是靜態型別，宣告時就決定型別；JavaScript 是動態型別，執行時才知道；TypeScript 是幫 JavaScript 加上「宣告」。
+-->
+
+---
+
 layout: section
 class: section-slide
 ---
@@ -1597,6 +1828,187 @@ Number 轉換是很常見的 bug，可以讓學生故意拿掉看看會發生什
 -->
 
 ---
+
+<div class="page-title"><div class="pt-icon">⬜</div><div><h2>網址打錯了，畫面一片空白？</h2><div class="pt-sub">不要讓使用者看到程式的瑕疵</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid grid-cols-2 gap-5" style="margin-top:6px;align-items:start;">
+<div>
+  <div style="font-weight:700;margin-bottom:6px;">❌ 沒處理：打開 <code>/evnets/1</code></div>
+  <img src="/images/s8/blank.png" class="shot" alt="網址打錯時，導覽列下方一片空白">
+</div>
+<div>
+  <div style="font-weight:700;margin-bottom:6px;">✅ 有處理：同一個網址</div>
+  <img src="/images/s8/notfound.png" class="shot" alt="網址打錯時，顯示 404 找不到這個頁面和回到首頁按鈕">
+</div>
+</div>
+
+<div class="tip-box" style="margin-top:12px;"><div class="tip-icon">🙈</div><div>Vue Router 對不到網址時，<code>&lt;RouterView /&gt;</code> 什麼都不顯示，只在 Console 留一行警告 <code>No match found for location "/evnets/1"</code>。使用者看不到 Console，只會覺得<b>網站壞了</b>。</div></div>
+
+<!--
+【3 分鐘】
+兩張圖是在今天的 event-web 實際截的：左邊是原本的專案，右邊是加上 404 頁面之後。
+白畫面是前端最糟的錯誤畫面：使用者不知道發生什麼事，也不知道下一步要做什麼。好的錯誤畫面要說明發生了什麼，並給一條出路（回到首頁）。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">🧭</div><div><h2>統一的 404 頁面</h2><div class="pt-sub">一條「接住所有網址」的路由，放在最後</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid gap-4" style="margin-top:6px;align-items:start;grid-template-columns:1fr 1fr;">
+<div class="code-window sm xs">
+<div class="cw-bar"><div class="cw-title">src/router/index.js（節錄）</div></div>
+
+```js
+import NotFoundView from '../views/NotFoundView.vue'
+
+routes: [
+  { path: '/', component: HomeView },
+  { path: '/events/:id', component: EventDetailView },
+  // ……其他頁面（略）
+  // 放在最後：上面都對不到，才會來這裡
+  { path: '/:pathMatch(.*)*', name: 'NotFound',
+    component: NotFoundView },
+],
+```
+
+</div>
+<div class="code-window sm xs">
+<div class="cw-bar"><div class="cw-title">src/views/NotFoundView.vue（節錄）</div></div>
+
+```vue
+<script setup>
+import { useRoute } from 'vue-router'
+const route = useRoute()
+</script>
+<template>
+  <div class="not-found">
+    <div class="code">404</div>
+    <h2>找不到這個頁面</h2>
+    <p>網址 <code>{{ route.fullPath }}</code>
+      可能打錯了，或頁面已經移除。</p>
+    <RouterLink to="/">回到首頁</RouterLink>
+  </div>
+</template>
+```
+
+</div>
+</div>
+
+<div class="tip-box" style="margin-top:10px;"><div class="tip-icon">💡</div><div><code>/:pathMatch(.*)*</code> 的意思是「任何路徑」。實測：<code>/evnets/1</code>、<code>/a/b/c</code> 都會顯示 404 頁面，<code>/events/1</code> 還是正常的詳細頁。</div></div>
+
+<!--
+【4 分鐘】
+這兩段程式都實際加進 event-web 測試過。catch-all 一定要放在最後的習慣要養成（雖然 Vue Router 會依照路徑的明確程度排序，放最後讀起來最清楚）。
+NotFoundView 的樣式（大大的 404、按鈕）在投影片上省略，學生可以自由設計，例如放一張可愛的圖。
+上線之後，伺服器也要設定把找不到的網址交給 Vue（S10 Nginx 的 try_files），這個 404 頁面才會出現。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">🗣️</div><div><h2>錯誤訊息：給使用者看的，不是給工程師看的</h2><div class="pt-sub">後端回的 JSON、程式的錯誤，不要直接印在畫面上</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid gap-5" style="margin-top:6px;align-items:start;grid-template-columns:1fr 1.15fr;">
+<div>
+  <div style="font-weight:700;margin-bottom:6px;">❌ 使用者看到的畫面</div>
+  <div class="code-window sm xs">
+  <div class="cw-bar"><div class="cw-title">直接把錯誤印出來</div></div>
+<pre class="out" style="font-size:12px;"><span class="err">{"detail":"Not Found"}</span>
+<span class="err">{"detail":"Not authenticated"}</span>
+<span class="err">{404: "not found"}</span>
+<span class="err">Error: Request failed with status code 401</span>
+<span class="err">TypeError: Cannot read properties of
+  undefined (reading 'name')</span></pre>
+  </div>
+  <div class="tip-box" style="margin-top:10px;"><div class="tip-icon">😨</div><div>使用者看不懂，還會覺得網站不安全；錯誤訊息也可能洩漏系統資訊給攻擊者。</div></div>
+</div>
+<div>
+  <div style="font-weight:700;margin-bottom:6px;">✅ 翻譯成使用者看得懂的話</div>
+  <table class="cmp mini">
+    <thead><tr><th>狀況</th><th>畫面上顯示</th></tr></thead>
+    <tbody>
+      <tr><td>401</td><td>請先登入</td></tr>
+      <tr><td>403</td><td>你沒有權限做這件事</td></tr>
+      <tr><td>404</td><td>找不到這個活動</td></tr>
+      <tr><td>422</td><td>資料格式不正確，請檢查欄位</td></tr>
+      <tr><td>500</td><td>系統忙碌中，請稍後再試</td></tr>
+      <tr><td>連不上</td><td>連不上伺服器，請檢查網路</td></tr>
+    </tbody>
+  </table>
+  <div class="tip-box" style="margin-top:10px;"><div class="tip-icon">🔧</div><div>技術細節用 <code>console.error</code> 留給工程師看。S9 會寫一個 <code>errorMessage()</code> 統一翻譯。</div></div>
+</div>
+</div>
+
+<!--
+【4 分鐘】
+左邊這些都是真實會出現的錯誤字串：FastAPI 預設的 detail、Axios 的錯誤訊息、JavaScript 讀取 undefined 的錯誤。
+原則：使用者要知道「發生什麼事」和「下一步可以做什麼」；工程師要知道「哪裡出錯」。兩者分開。
+上線後的網站，工程師通常把技術細節送到監控服務（例如 Sentry），而不是印在畫面上。
+和 S7 連結：詳細的錯誤訊息（資料表名稱、程式路徑）會幫攻擊者了解你的系統。
+-->
+
+---
+
+<div class="page-title"><div class="pt-icon">🥅</div><div><h2>程式出錯了：app.config.errorHandler</h2><div class="pt-sub">任何元件出錯，都有人接住</div></div></div>
+<div class="title-underline"></div>
+
+<div class="grid gap-4" style="margin-top:6px;align-items:start;grid-template-columns:1.15fr 1fr;">
+<div>
+<div class="code-window sm xs">
+<div class="cw-bar"><div class="cw-title">src/main.js（加在 mount 之前）</div></div>
+
+```js
+import { appError } from './appError.js'
+
+// 任何元件出錯都會來這裡
+app.config.errorHandler = (err, instance, info) => {
+  console.error('[畫面錯誤]', info, err) // 給工程師看
+  appError.value = true                 // 畫面顯示友善訊息
+}
+```
+
+</div>
+<div class="code-window sm xs" style="margin-top:8px;">
+<div class="cw-bar"><div class="cw-title">src/App.vue 的 template</div></div>
+
+```vue
+<main class="container">
+  <ErrorMessage v-if="appError" />
+  <RouterView v-else />
+</main>
+```
+
+</div>
+</div>
+<div>
+  <div class="code-window sm xs">
+  <div class="cw-bar"><div class="cw-title">實測：某個頁面讀了 undefined.name</div></div>
+<pre class="out" style="font-size:12px;"><span class="dim">沒有 errorHandler：</span>
+畫面：<span class="err">（一片空白）</span>
+Console：[Vue warn]: Unhandled error
+  during execution of setup function
+&nbsp;
+<span class="dim">有 errorHandler：</span>
+畫面：<span class="ok">😵 頁面出了點問題</span>
+      <span class="ok">請重新整理，或稍後再試一次。</span>
+Console：[畫面錯誤] setup function
+  TypeError: Cannot read properties…</pre>
+  </div>
+  <div class="tip-box" style="margin-top:10px;"><div class="tip-icon">📌</div><div><code>appError</code> 是一個共用的 <code>ref(false)</code>，放在 <code>src/appError.js</code>，main.js 和 App.vue 都 import 它。</div></div>
+</div>
+</div>
+
+<!--
+【4 分鐘】
+右邊是實際測試的結果：故意做一個在 setup 裡讀取 undefined.name 的頁面。沒有 errorHandler 時畫面整個空白；加上之後，畫面顯示友善訊息，技術細節留在 Console。
+ErrorMessage 元件裡的「回到首頁」用一般的 a 標籤，讓整個網頁重新載入，錯誤狀態也一起清掉。
+只想接住某一區塊的錯誤，可以在父元件用 onErrorCaptured，這裡先知道有這個東西就好。
+-->
+
+---
+
 
 <div class="page-title"><div class="pt-icon">📝</div><div><h2>課後作業：個人專題前端初版</h2><div class="pt-sub">用今天的方法，做出自己專題的畫面</div></div></div>
 <div class="title-underline"></div>

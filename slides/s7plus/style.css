@@ -1,0 +1,8 @@
+/* 與 S1～S9 共用同一套簡報樣式（含 S8 的 .shot、S9 的架構圖） */
+@import '../s9/style.css';
+
+.shot.sm { max-height: 210px; width: auto; max-width: 100%; }
+.jinja-sym { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.jinja-sym .card h3 code { font-size: 20px; }
+.jinja-sym .card p code { font-size: 14px; }
+
