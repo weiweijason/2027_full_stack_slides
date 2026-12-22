@@ -64,6 +64,18 @@
       "title": "Vue 3 前端框架開發",
       "date": "",
       "enabled": true
+    },
+    {
+      "id": "s9",
+      "title": "Vue 與 FastAPI 前後端整合",
+      "date": "",
+      "enabled": true
+    },
+    {
+      "id": "s10",
+      "title": "Linux、Docker 與網站部署",
+      "date": "",
+      "enabled": true
     }
   ]
 }

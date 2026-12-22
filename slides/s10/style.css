@@ -1,0 +1,9 @@
+/* 與 S1～S9 共用同一套簡報樣式 */
+@import '../s9/style.css';
+
+/* 課程回顧的格子 */
+.recap { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.recap .r { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 8px 10px; box-shadow: 0 2px 6px rgba(15,23,42,.05); }
+.recap .r .n { font-size: 12px; font-weight: 700; color: #4f46e5; }
+.recap .r .t { font-size: 15px; font-weight: 700; color: #1e1b4b; margin-top: 2px; }
+.recap .r .d { font-size: 12px; color: #475569; margin-top: 3px; line-height: 1.45; }

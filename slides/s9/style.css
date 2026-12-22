@@ -1,0 +1,21 @@
+/* 與 S1～S8 共用同一套簡報樣式 */
+@import '../s8/style.css';
+
+/* 對照用的小標籤 */
+.tag { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 0 8px; line-height: 20px; }
+.tag.get { background: #dbeafe; color: #1d4ed8; }
+.tag.post { background: #dcfce7; color: #15803d; }
+.tag.put { background: #fef3c7; color: #b45309; }
+.tag.del { background: #ffe4e6; color: #be123c; }
+
+/* 架構圖：三個方塊和箭頭 */
+.arch { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: center; }
+.arch .box { background: #fff; border: 2px solid #c7d2fe; border-radius: 14px; padding: 12px 14px; text-align: center; box-shadow: 0 2px 8px rgba(15,23,42,.06); }
+.arch .box .bi { font-size: 30px; line-height: 1.2; }
+.arch .box .bt { font-weight: 700; font-size: 17px; color: #1e1b4b; }
+.arch .box .bd { font-size: 13px; color: #475569; margin-top: 4px; line-height: 1.5; }
+.arch .box.front { border-color: #86efac; }
+.arch .box.back { border-color: #93c5fd; }
+.arch .box.db { border-color: #fcd34d; }
+.arch .ar { text-align: center; font-size: 13px; color: #4f46e5; font-weight: 700; line-height: 1.5; }
+.arch .ar .big { font-size: 22px; }
