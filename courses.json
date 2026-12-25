@@ -22,19 +22,19 @@
       "label": "S2+",
       "title": "補充課程：從靜態 HTML 到 Bootstrap 5",
       "date": "",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "s3",
       "title": "Python 程式設計基礎與 AI 協作",
       "date": "",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "project1",
       "title": "專案一：校園活動管理系統維護任務",
       "date": "",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "project1-sol",
@@ -46,50 +46,50 @@
       "id": "s4",
       "title": "FastAPI 後端 API 開發",
       "date": "",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "s5",
       "title": "HTTP 進階與會員登入",
       "date": "",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "s6",
       "title": "資料庫與 FastAPI 整合",
       "date": "",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "s7",
       "title": "資訊安全與網路科普",
       "date": "",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "s7plus",
       "label": "S7+",
       "title": "補充課程：FastAPI + Jinja2 打造完整網頁",
       "date": "",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "s8",
       "title": "Vue 3 前端框架開發",
       "date": "",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "s9",
       "title": "Vue 與 FastAPI 前後端整合",
       "date": "",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "s10",
       "title": "Linux、Docker 與網站部署",
       "date": "",
-      "enabled": true
+      "enabled": false
     }
   ]
 }
